@@ -73,6 +73,11 @@ button { font-family: inherit; }
 .side ol a:hover { color: var(--head); border-left-color: var(--muted); }
 .side ol a.on { color: var(--head); border-left-color: var(--head); }
 .side ol a small { color: #5f5f5f; margin-left: 4px; }
+/* mục lục hai cấp: Lý thuyết · Luyện tập */
+.side .toc-h { display: block; margin: 22px 0 6px; border: 0; font: 600 12px var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--head); }
+.side .toc-h:first-child { margin-top: 0; }
+.side .toc-h:hover { color: var(--paper); text-decoration: underline; }
+.side .toc-soon { display: block; padding: 3px 0 3px 14px; color: #5f5f5f; font-style: italic; }
 .tools { display: grid; gap: 6px; }
 .btn { font: 600 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
        background: transparent; border: 1px solid var(--line-strong); padding: 6px 10px; cursor: pointer; text-align: left; }

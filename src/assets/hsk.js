@@ -465,13 +465,17 @@ $('#b-hide').onclick = () => { document.querySelectorAll('main .blank').forEach(
 $('#b-print').onclick = () => { document.body.classList.remove('print-key'); window.print(); };
 $('#b-printkey').onclick = () => { document.body.classList.add('print-key'); window.print(); document.body.classList.remove('print-key'); };
 
-/* ---- mục lục + đánh dấu mục đang đọc ---- */
+/* ---- mục lục hai cấp (Lý thuyết · Luyện tập) + đánh dấu mục đang đọc ---- */
 const secs = [...document.querySelectorAll('main section[id]')];
-$('#toc').innerHTML = secs.map(s => {
+const tocItem = s => {
   const n = s.querySelectorAll('.blank').length;
-  const no = s.id.startsWith('b') ? `Bài ${s.id.slice(1)}. ` : '';
-  return `<li><a href="#${s.id}">${no}${esc(s.dataset.title)}${s.id.startsWith('b') ? `<small>${n}</small>` : ''}</a></li>`;
-}).join('');
+  const no = /^b\d/.test(s.id) ? `Bài ${s.id.slice(1)}. ` : '';
+  return `<li><a href="#${s.id}">${no}${esc(s.dataset.title)}${/^b\d/.test(s.id) ? `<small>${n}</small>` : ''}</a></li>`;
+};
+const secLT = secs.filter(s => s.id === 'lt' || s.id.startsWith('lt-')), secLuyen = secs.filter(s => !secLT.includes(s));
+$('#toc').innerHTML =
+  (secLT.length ? `<a class="toc-h" href="#lt">Lý thuyết</a><ol>${secLT.map(tocItem).join('')}</ol>` : '') +
+  `<a class="toc-h" href="#luyen-tap">Luyện tập</a><ol>${secLuyen.map(tocItem).join('')}</ol>`;
 const links = [...document.querySelectorAll('#toc a')];
 const io = new IntersectionObserver(es => {
   es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); });

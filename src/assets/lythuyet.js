@@ -169,7 +169,7 @@
   const LS = "hskgo-ly-thuyet";
   let opt = { svo: true, py: true, vi: true };
   try { Object.assign(opt, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) { /* bỏ qua */ }
-  const intro = `<section id="lt" data-title="Lý thuyết"><h2><span class="no">理</span>Lý thuyết HSK ${D.cap}</h2>
+  const intro = `<section id="lt" data-title="Bảng nhãn"><h2><span class="no">理</span>Lý thuyết HSK ${D.cap}</h2>
     <p class="lede">${D.groups.length} mục, ${tongCau} câu tách sẵn từng từ, pinyin trên từng chữ, nhãn chức vụ dưới mỗi từ (theo zh-svo) và từ của mỗi mục kèm nghĩa (theo zh-chunks). Bấm vào một mục để mở. Rê chuột lên một từ để xem pinyin, nghĩa và chức vụ.</p>
     ${D.lead || ""}
     <div class="vbar no-print lt-bar">
@@ -181,7 +181,7 @@
     </div>${bangNhan()}</section>`;
   box.innerHTML = intro + kinds.map(k => {
     const gs = D.groups.filter(g => g.kind === k);
-    return `<section id="lt-${k}" data-title="Lý thuyết · ${KIND[k].ten}"><h2><span class="no">${KIND[k].no}</span>${KIND[k].ten}</h2>
+    return `<section id="lt-${k}" data-title="${KIND[k].ten}"><h2><span class="no">${KIND[k].no}</span>${KIND[k].ten}</h2>
       <p class="lede">${KIND[k].lede}</p>${gs.map(groupHtml).join("")}</section>`;
   }).join("");
 
@@ -210,11 +210,12 @@
   window.addEventListener("hashchange", fromHash);
   fromHash();
 
-  // Trang chỉ có lý thuyết (không có assets/hsk.js): tự dựng mục lục.
+  // Trang chỉ có lý thuyết (không có assets/hsk.js): tự dựng mục lục hai cấp, phần Luyện tập ghi "sắp có".
   if (typeof LEVEL === "undefined") {
     const toc = document.getElementById("toc");
     const secs = [...document.querySelectorAll("main section[id]")];
-    if (toc) toc.innerHTML = secs.map(s => `<li><a href="#${s.id}">${esc(s.dataset.title)}</a></li>`).join("");
+    if (toc) toc.innerHTML = `<a class="toc-h" href="#lt">Lý thuyết</a><ol>${secs.map(s => `<li><a href="#${s.id}">${esc(s.dataset.title)}</a></li>`).join("")}</ol>` +
+      `<a class="toc-h" href="#luyen-tap">Luyện tập</a><ol><li><span class="toc-soon">Sắp có</span></li></ol>`;
     const links = [...document.querySelectorAll("#toc a")];
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
