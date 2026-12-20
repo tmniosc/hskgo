@@ -20,7 +20,7 @@
   h1 em{font-style:normal; color:var(--k)}
   .lede{margin:0 0 36px; max-width:760px; color:var(--muted); font-size:16px}
   h2{margin:36px 0 12px; font:500 11px "Google Sans", "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line)}
+  .grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:1px; background:var(--line); border:1px solid var(--line)}  /* mỗi cấp một hàng */
   .card{display:block; padding:18px 18px 20px; background:var(--panel); color:inherit; text-decoration:none; transition:background .12s}
   a.card:hover{background:var(--panel2)}
   a.card:focus-visible{outline:2px solid var(--k); outline-offset:-2px}
@@ -35,8 +35,8 @@
 </head>
 <body>
 <div class="wrap zh">
-  <p class="eyebrow">Luyện tập HSK · <span lang="zh">汉语水平考试</span></p>
-  <h1>Luyện tập <em>HSK</em> theo từng cấp</h1>
+  <p class="eyebrow">Học HSK · <span lang="zh">汉语水平考试</span></p>
+  <h1>Học <em>HSK</em> theo từng cấp</h1>
   <p class="lede">Mỗi cấp HSK (bản 3.0) là một trang riêng: phần lý thuyết ở trên (bài học, ngữ pháp, động từ; câu tách từng từ, pinyin trên từng chữ, nhãn chức vụ), phần luyện tập ở dưới (9 bài, bảng từ mới, luyện gõ, mẹo nhớ chữ Hán). Học xong cấp n rồi lên cấp n+1.</p>
 
   <h2>Các trang</h2>
