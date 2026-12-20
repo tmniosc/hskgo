@@ -288,32 +288,39 @@
   if (!["khoi", "tu", "chu"].includes(opt.view)) opt.view = "khoi";
   const intro = `<section id="lt" data-title="Bảng nhãn"><h2><span class="no">理</span>Lý thuyết HSK ${D.cap}</h2>
     <p class="lede">${D.groups.length} mục, ${D.sents.length} câu. Học theo câu: mỗi câu chia khối chức vụ (theo zh-svo), trong khối là từng từ có pinyin trên chữ, dưới câu là thẻ của từ cần học và thước 7±2 (theo zh-chunks). Bấm vào một mục để mở.</p>
-    <div class="vbar no-print lt-bar">
-      <span class="seg" role="group" aria-label="Cách xem câu"><button class="btn" type="button" data-view="khoi">Khối</button><button class="btn" type="button" data-view="tu">Từ</button><button class="btn" type="button" data-view="chu">Chữ</button></span>
+    ${bangNhan()}</section>`;
+  // Thanh công cụ của phần lý thuyết nằm ở cột Công cụ bên phải (không có cột phải thì đặt ngay đầu phần lý thuyết).
+  const barBtns = `<span class="seg lt-seg" role="group" aria-label="Cách xem câu"><button class="btn" type="button" data-view="khoi">Khối</button><button class="btn" type="button" data-view="tu">Từ</button><button class="btn" type="button" data-view="chu">Chữ</button></span>
       <button class="btn" type="button" data-o="the">Thẻ từ</button>
       <button class="btn" type="button" data-o="thuoc">Thước 7±2</button>
       <button class="btn" type="button" data-o="py">Pinyin</button>
       <button class="btn" type="button" data-o="vi">Bản dịch</button>
       <button class="btn" type="button" id="lt-open">Mở tất cả</button>
-      <button class="btn" type="button" id="lt-close">Đóng tất cả</button>
-    </div>${bangNhan()}</section>`;
+      <button class="btn" type="button" id="lt-close">Đóng tất cả</button>`;
   box.innerHTML = intro + kinds.map(k => {
     const gs = D.groups.filter(g => g.kind === k);
     return `<section id="lt-${k}" data-title="${KIND[k].ten}"><h2><span class="no">${KIND[k].no}</span>${KIND[k].ten}</h2>
       <p class="lede">${KIND[k].lede}</p>${gs.map(groupHtml).join("")}</section>`;
   }).join("");
+  const aside = document.querySelector(".side.right");
+  if (aside) {
+    const lab = aside.querySelector(".label");
+    if (lab && lab.textContent.trim() === "Công cụ")   // trang có luyện tập: Công cụ → Lý thuyết · Luyện tập
+      lab.insertAdjacentHTML("afterend", `<div class="sub-label">Lý thuyết</div><div class="tools lt-bar no-print">${barBtns}</div><div class="sub-label">Luyện tập</div>`);
+    else aside.insertAdjacentHTML("afterbegin", `<div class="label">Công cụ</div><div class="sub-label">Lý thuyết</div><div class="tools lt-bar no-print">${barBtns}</div>`);
+  } else box.querySelector("#lt .lede").insertAdjacentHTML("afterend", `<div class="vbar no-print lt-bar">${barBtns}</div>`);
 
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(opt)); } catch (e) { /* bỏ qua */ } };
   const apply = () => {
     ["khoi", "tu", "chu"].forEach(v => box.classList.toggle("v-" + v, opt.view === v));
     box.classList.toggle("no-py", !opt.py); box.classList.toggle("no-vi", !opt.vi);
     box.classList.toggle("no-the", !opt.the); box.classList.toggle("no-thuoc", !opt.thuoc);
-    box.querySelectorAll(".lt-bar [data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === opt.view));
-    box.querySelectorAll(".lt-bar [data-o]").forEach(b => b.classList.toggle("active", !!opt[b.dataset.o]));
+    document.querySelectorAll(".lt-bar [data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === opt.view));
+    document.querySelectorAll(".lt-bar [data-o]").forEach(b => b.classList.toggle("active", !!opt[b.dataset.o]));
   };
   apply();
-  box.querySelectorAll(".lt-bar [data-view]").forEach(b => b.addEventListener("click", () => { opt.view = b.dataset.view; save(); apply(); }));
-  box.querySelectorAll(".lt-bar [data-o]").forEach(b => b.addEventListener("click", () => { opt[b.dataset.o] = !opt[b.dataset.o]; save(); apply(); }));
+  document.querySelectorAll(".lt-bar [data-view]").forEach(b => b.addEventListener("click", () => { opt.view = b.dataset.view; save(); apply(); }));
+  document.querySelectorAll(".lt-bar [data-o]").forEach(b => b.addEventListener("click", () => { opt[b.dataset.o] = !opt[b.dataset.o]; save(); apply(); }));
   const GBY = Object.fromEntries(D.groups.map(g => [g.id, g]));
   const fill = det => {
     const b = det.querySelector(".lt-body");
