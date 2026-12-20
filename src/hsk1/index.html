@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập HSK 1 · 3.0</title>
+<link rel="stylesheet" href="../assets/hsk.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <nav class="levels" aria-label="Cấp HSK"><b>Cấp</b><a href="../">Tất cả</a><a class="on" href="./" aria-current="page">HSK 1</a><a href="../hsk2/">HSK 2</a><span>HSK 3 · sắp có</span></nav>
+    <h1>Luyện tập HSK 1 · 3.0 <span class="zh">汉语水平考试</span></h1>
+    <p class="summary">9 bài luyện tập từ vựng và ngữ pháp HSK 1: nối từ, điền chữ Hán, trắc nghiệm, điền từ, sửa lỗi, sắp xếp câu, dịch, đọc hiểu và viết đoạn văn.
+      <strong>Bấm vào ô trống</strong> để xem đáp án, bấm lần nữa để ẩn. Cuối trang có bảng từ mới (cả 300 từ HSK 1) và mẹo nhớ từng chữ Hán.</p>
+    <div class="facts">
+      <span class="fact done"><b>Trạng thái</b> luyện tập</span>
+      <span class="fact"><b>Bài</b> 9</span>
+      <span class="fact"><b>Câu</b> <span id="f-count">–</span></span>
+      <span class="fact"><b>Từ mới</b> <span id="f-vocab">–</span></span>
+      <span class="fact"><b>HSK 1</b> <span id="f-hsk1">–</span></span>
+      <span class="fact"><b>Cập nhật</b> 2026-12-19</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="side">
+  <div class="label">Mục lục</div>
+  <ol id="toc"></ol>
+</aside>
+
+
+
+<main id="main">
+  <div class="card-head">Cách dùng</div>
+  <div class="callout">
+    <p>Mỗi ô <span class="blank" role="button" tabindex="0" data-demo="1"><span class="q"></span><span class="a"><span class="zh">你好</span> <span class="py">nǐ hǎo</span></span></span> là một chỗ trống. Tự làm trong đầu hoặc ra giấy trước, rồi <strong>bấm vào ô</strong> để xem đáp án. Có thể dùng phím <b>Tab</b> để chuyển ô và <b>Enter</b> để mở.</p>
+    <p>Bài 3 có thể bấm thẳng vào phương án A/B/C/D để thử. Bài 9 có ô viết và bộ đếm số chữ Hán. Nút <span class="say" aria-hidden="true">NGHE</span> đọc to câu tiếng Trung, nếu máy có giọng đọc tiếng Trung.</p>
+  </div>
+  <div id="content"></div>
+  <a class="next-level no-print" href="../hsk2/"><small>Học xong HSK 1?</small>Lên HSK 2 · 200 từ mới →</a>
+  <footer>HSK 1 · 3.0 — phiếu luyện tập tương tác · 2026-12-19</footer>
+</main>
+<aside class="side right">
+  <div class="label">Công cụ</div>
+  <div class="tools">
+    <button class="btn" id="b-show">Hiện tất cả đáp án</button>
+    <button class="btn" id="b-hide">Ẩn tất cả đáp án</button>
+    <button class="btn" id="b-print">In phiếu (không đáp án)</button>
+    <button class="btn" id="b-printkey">In kèm đáp án</button>
+  </div>
+  <div class="meter"><span id="m-text">Đã mở 0 đáp án</span><div class="bar"><i id="m-bar"></i></div></div>
+</aside>
+</div>
+
+<script src="../data/hsk1-300.js"></script>
+<script src="../data/meo-hsk1.js"></script>
+<script>
+/* =========================================================================
+   DỮ LIỆU BÀI TẬP (nội dung gốc từ "Luyện tập hsk1, 3.0.docx")
+   ========================================================================= */
+const B1 = {
+  a: [['学生','xuésheng'],['便宜','piányi'],['医院','yīyuàn'],['休息','xiūxi'],['贵','guì'],
+      ['认识','rènshi'],['超市','chāoshì'],['天气','tiānqì'],['漂亮','piàoliang'],['需要','xūyào']],
+  b: ['Bệnh viện','Sinh viên, học sinh','Đắt','Rẻ','Nghỉ ngơi','Quen biết','Siêu thị','Thời tiết','Xinh đẹp','Cần thiết'],
+  key: ['B','D','A','E','C','F','G','H','I','J']
+};
+const B2 = [
+  ['xuésheng','Học sinh','学生'],['péngyou','Bạn bè','朋友'],['diànnǎo','Máy tính','电脑'],['yīyuàn','Bệnh viện','医院'],
+  ['shuǐguǒ','Hoa quả','水果'],['yīfu','Quần áo','衣服'],['zuò fàn','Nấu ăn','做饭'],['xiūxi','Nghỉ ngơi','休息'],
+  ['tiānqì','Thời tiết','天气'],['diànyǐng','Phim điện ảnh','电影'],['shǒujī','Điện thoại','手机'],['jiǎozi','Bánh sủi cảo','饺子']
+];
+const B3 = [
+  ['“Cảm ơn” trong tiếng Trung là gì?', ['对不起','谢谢','不客气','再见'], 1],
+  ['Từ nào có nghĩa là “bệnh nhân”?', ['医生','医院','病人','生病'], 2],
+  ['“Ngày mai” là:', ['昨天','今天','明天','今年'], 2],
+  ['Từ nào có nghĩa là “đi siêu thị”?', ['去超市','买东西','看电影','做饭'], 0],
+  ['“Đắt” trong tiếng Trung là:', ['便宜','少','贵','多'], 2],
+  ['Từ nào là lượng từ dùng để đếm quyển sách?', ['个','本','件','口'], 1],
+  ['“Tôi không có tiền” là câu nào?', ['我有钱。','我没有钱。','我不是钱。','我很钱。'], 1],
+  ['Từ nào có nghĩa là “thức dậy”?', ['睡觉','睡','起床','休息'], 2],
+  ['“Bạn gái” là:', ['女朋友','女儿','妹妹','姐姐'], 0],
+  ['“Bây giờ mấy giờ?” là:', ['今天几号？','现在几点？','你几岁？','星期几？'], 1]
+];
+const B4_BANK = ['喜欢','买','吃','喝','看','去','工作','学习','睡觉','休息','认识','觉得','下雨','生病','做饭'];
+const B4 = [ // [trước, đáp án, sau]
+  ['我每天早上八点','学习','中文。'],['妈妈在家','做饭','。'],['我很','喜欢','你。'],
+  ['明天我们一起','看','电影吧。'],['我想去商店','买','衣服。'],['他每天晚上十点','睡觉','。'],
+  ['今天我不舒服，我','生病','了。'],['外边','下雨','了，别出去了。'],['我每天都','喝','牛奶。'],
+  ['星期日我在家','休息','。'],['你','认识','这个人吗？'],['我','觉得','这件衣服很好看。'],
+  ['我们中午在学校','吃','米饭。'],['爸爸每天早上去公司','工作','。'],['明天你想','去','哪儿？']
+];
+const B5 = [ // [câu sai, câu đúng, giải thích]
+  ['我是学生吗？','我是学生。','Tự giới thiệu là câu khẳng định, bỏ 吗. (Nếu muốn hỏi người khác: 你是学生吗？)'],
+  ['你叫什么？','你叫什么名字？','Hỏi tên phải có 名字: 你叫什么名字？'],
+  ['我有二十岁。','我二十岁。','Nói tuổi không dùng 有, đặt số tuổi ngay sau chủ ngữ.'],
+  ['今天天气很热了。','今天天气很热。','Miêu tả trạng thái bình thường bằng 很 + tính từ, không thêm 了.'],
+  ['我不有手机。','我没有手机。','Phủ định của 有 là 没有, không dùng 不有.'],
+  ['他是我的女儿。','她是我的女儿。','女儿 là con gái nên đại từ phải là 她.'],
+  ['我每天晚上起床。','我每天早上起床。','起床 là thức dậy, việc của buổi sáng (早上).'],
+  ['这个苹果很贵，我觉得很便宜。','这个苹果很贵，我觉得不便宜。','Hai vế mâu thuẫn: đã 贵 (đắt) thì không thể 很便宜.'],
+  ['我在家看病电影。','我在家看电影。','Thừa chữ 病: 看电影 là xem phim.'],
+  ['你们是老师吗？我是老师。','你们是老师吗？我们是老师。','Hỏi 你们 (các bạn) thì trả lời bằng 我们.'],
+  ['我买三本衣服。','我买三件衣服。','Lượng từ của quần áo là 件; 本 dùng cho sách.'],
+  ['妈妈在医院做饭病人。','妈妈在医院给病人做饭。','做饭 không mang tân ngữ chỉ người; dùng 给 + người + 做饭.']
+];
+const B6 = [ // [từ xáo trộn, đáp án, pinyin, ghi chú]
+  ['是 / 我 / 学生 / 一名','我是一名学生。','Wǒ shì yì míng xuésheng.'],
+  ['你 / 叫什么 / 名字','你叫什么名字？','Nǐ jiào shénme míngzi?'],
+  ['今天 / 天气 / 很 / 好','今天天气很好。','Jīntiān tiānqì hěn hǎo.'],
+  ['妈妈 / 在 / 做饭 / 家','妈妈在家做饭。','Māma zài jiā zuò fàn.'],
+  ['明天 / 我们 / 去 / 超市','明天我们去超市。','Míngtiān wǒmen qù chāoshì.','Cũng đúng: 我们明天去超市。'],
+  ['有 / 你 / 几 / 口 / 家 / 人','你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?'],
+  ['喜欢 / 我 / 吃 / 苹果','我喜欢吃苹果。','Wǒ xǐhuan chī píngguǒ.'],
+  ['现在 / 点 / 八 / 半','现在八点半。','Xiànzài bā diǎn bàn.'],
+  ['书 / 桌子 / 上 / 在 / 本 / 一','一本书在桌子上。','Yì běn shū zài zhuōzi shang.','Người Trung hay nói 桌子上有一本书 (dùng 有), nhưng đề cho 在.'],
+  ['昨天 / 下雨 / 了','昨天下雨了。','Zuótiān xià yǔ le.'],
+  ['她 / 正在 / 看 / 电视','她正在看电视。','Tā zhèngzài kàn diànshì.'],
+  ['我 / 想 / 买 / 一件 / 衣服','我想买一件衣服。','Wǒ xiǎng mǎi yí jiàn yīfu.'],
+  ['他 / 每天 / 早上 / 七点 / 起床','他每天早上七点起床。','Tā měitiān zǎoshang qī diǎn qǐchuáng.'],
+  ['我们 / 星期日 / 在家 / 休息','我们星期日在家休息。','Wǒmen xīngqīrì zài jiā xiūxi.','Cũng đúng: 星期日我们在家休息。'],
+  ['你 / 怎么 / 去 / 学校','你怎么去学校？','Nǐ zěnme qù xuéxiào?']
+];
+const B7 = [ // [tiếng Việt, đáp án, pinyin, ghi chú]
+  ['Xin chào mọi người, tôi là học sinh.','大家好，我是学生。','Dàjiā hǎo, wǒ shì xuésheng.'],
+  ['Bạn tên là gì?','你叫什么名字？','Nǐ jiào shénme míngzi?'],
+  ['Tôi rất vui khi được quen biết bạn.','认识你，我很高兴。','Rènshi nǐ, wǒ hěn gāoxìng.','Cách nói ngắn: 很高兴认识你。'],
+  ['Gia đình bạn có mấy người?','你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?'],
+  ['Hôm nay là thứ mấy?','今天星期几？','Jīntiān xīngqī jǐ?'],
+  ['Ngày mai tôi muốn đi siêu thị mua hoa quả.','明天我想去超市买水果。','Míngtiān wǒ xiǎng qù chāoshì mǎi shuǐguǒ.'],
+  ['Mẹ tôi đang nấu cơm ở nhà.','我妈妈正在家做饭。','Wǒ māma zhèngzài jiā zuò fàn.'],
+  ['Chiếc điện thoại này rất đẹp.','这个手机很漂亮。','Zhège shǒujī hěn piàoliang.'],
+  ['Hôm qua trời mưa, hôm nay trời lạnh.','昨天下雨了，今天很冷。','Zuótiān xià yǔ le, jīntiān hěn lěng.'],
+  ['Em gái tôi đang ở bệnh viện.','我妹妹在医院。','Wǒ mèimei zài yīyuàn.'],
+  ['Tôi không thích ăn bánh bao, tôi thích ăn mì.','我不喜欢吃包子，我喜欢吃面条。','Wǒ bù xǐhuan chī bāozi, wǒ xǐhuan chī miàntiáo.'],
+  ['Chủ nhật tôi muốn ở nhà nghỉ ngơi và đọc sách.','星期日我想在家休息、看书。','Xīngqīrì wǒ xiǎng zài jiā xiūxi, kàn shū.']
+];
+const B8_TEXT = [
+  '我叫王明，是一名大学生。今年二十岁。我每天早上七点起床，八点去学校学习中文。中午我在学校吃米饭和菜。下午五点下课以后，我回家休息。',
+  '晚上，我喜欢看电视、听歌和读书。有时候我和朋友一起去超市买东西。星期日我不上课，我常常在家做饭、看电影。'
+];
+const B8_TITLE = '我的一天';
+const B8_VI = 'Tôi tên là Vương Minh, là sinh viên đại học. Năm nay tôi hai mươi tuổi. Mỗi ngày tôi dậy lúc bảy giờ sáng, tám giờ đến trường học tiếng Trung. Buổi trưa tôi ăn cơm và thức ăn ở trường. Năm giờ chiều tan học, tôi về nhà nghỉ ngơi. Buổi tối, tôi thích xem ti vi, nghe nhạc và đọc sách. Thỉnh thoảng tôi cùng bạn bè đi siêu thị mua đồ. Chủ nhật tôi không đi học, tôi thường ở nhà nấu cơm, xem phim.';
+const B8 = [
+  ['他叫什么名字？','他叫王明。'],['他今年几岁？','他今年二十岁。'],['他每天几点起床？','他每天早上七点起床。'],
+  ['他几点去学校？','他八点去学校。'],['他中午在哪里吃饭？','他中午在学校吃饭。'],['他下午几点下课？','他下午五点下课。'],
+  ['他晚上喜欢做什么？','他晚上喜欢看电视、听歌和读书。'],['他有时候和谁去超市？','他有时候和朋友一起去超市。'],
+  ['星期日他上课吗？','星期日他不上课。'],['星期日他常常做什么？','星期日他常常在家做饭、看电影。']
+];
+const B9 = [
+  { zh: '介绍自己', vi: 'Giới thiệu bản thân', len: '50–70', min: 50, max: 70,
+    words: ['我','名字','学生','今年','岁','学习','中文','喜欢','朋友'],
+    mau: '大家好！我叫阮明，这是我的名字。我是一名学生，今年十八岁。我在学校学习中文，我很喜欢中文。我有很多朋友，我们常常一起学习、一起看电影。认识你们，我很高兴！',
+    dich: 'Chào mọi người! Tôi tên là Nguyễn Minh, đây là tên của tôi. Tôi là học sinh, năm nay mười tám tuổi. Tôi học tiếng Trung ở trường, tôi rất thích tiếng Trung. Tôi có nhiều bạn, chúng tôi thường cùng nhau học bài, cùng nhau xem phim. Quen biết các bạn, tôi rất vui!' },
+  { zh: '我的一天', vi: 'Một ngày của tôi', len: '70–90', min: 70, max: 90,
+    words: ['早上','起床','上午','上课','中午','下午','晚上','吃饭','睡觉'],
+    mau: '我每天早上六点半起床，七点在家吃饭。上午我八点上课，学习中文。中午十二点我在学校吃饭，然后休息一下。下午两点我们再上课，五点下课以后我回家。晚上我看书、看电视，十点睡觉。我的一天很忙，可是我很高兴。',
+    dich: 'Mỗi ngày tôi dậy lúc sáu giờ rưỡi sáng, bảy giờ ăn cơm ở nhà. Buổi sáng tám giờ tôi vào học, học tiếng Trung. Buổi trưa mười hai giờ tôi ăn cơm ở trường, sau đó nghỉ một chút. Hai giờ chiều chúng tôi lại vào học, năm giờ tan học thì tôi về nhà. Buổi tối tôi đọc sách, xem ti vi, mười giờ đi ngủ. Một ngày của tôi rất bận, nhưng tôi rất vui.' },
+  { zh: '我的家人', vi: 'Gia đình tôi', len: '70–90', min: 70, max: 90,
+    words: ['爸爸','妈妈','哥哥','姐姐','妹妹','弟弟','家','工作','喜欢','做饭'],
+    mau: '我家有七口人：爸爸、妈妈、哥哥、姐姐、妹妹、弟弟和我。爸爸是医生，他在医院工作。妈妈是老师，她很喜欢做饭，她做的饭很好吃。哥哥在公司工作，姐姐是大学生，妹妹和弟弟都是学生。我很喜欢我的家。',
+    dich: 'Nhà tôi có bảy người: bố, mẹ, anh trai, chị gái, em gái, em trai và tôi. Bố là bác sĩ, bố làm việc ở bệnh viện. Mẹ là giáo viên, mẹ rất thích nấu ăn, mẹ nấu ăn rất ngon. Anh trai làm việc ở công ty, chị gái là sinh viên đại học, em gái và em trai đều là học sinh. Tôi rất yêu gia đình mình.' }
+];
+
+/* =========================================================================
+   TỪ MỚI: [chữ Hán, pinyin, từ loại, nghĩa]
+   ========================================================================= */
+const VOCAB = [
+  ['Chào hỏi & giao tiếp', [
+    ['大家好','dàjiā hǎo','Cụm từ','Chào mọi người'],
+    ['谢谢','xièxie','Động từ','Cảm ơn'],['对不起','duìbuqǐ','Động từ','Xin lỗi'],
+    ['不客气','bú kèqi','Cụm từ','Không có gì, đừng khách sáo'],['再见','zàijiàn','Động từ','Tạm biệt'],
+    ['叫','jiào','Động từ','Gọi là, tên là'],['名字','míngzi','Danh từ','Tên'],
+    ['认识','rènshi','Động từ','Quen biết'],['高兴','gāoxìng','Tính từ','Vui, vui mừng']]],
+  ['Con người & gia đình', [
+    ['我','wǒ','Đại từ','Tôi'],['你','nǐ','Đại từ','Bạn'],['他','tā','Đại từ','Anh ấy'],['她','tā','Đại từ','Cô ấy'],
+    ['我们','wǒmen','Đại từ','Chúng tôi'],['你们','nǐmen','Đại từ','Các bạn'],['大家','dàjiā','Đại từ','Mọi người'],
+    ['人','rén','Danh từ','Người'],['学生','xuésheng','Danh từ','Học sinh, sinh viên'],['大学生','dàxuéshēng','Danh từ','Sinh viên đại học'],
+    ['老师','lǎoshī','Danh từ','Giáo viên'],['医生','yīshēng','Danh từ','Bác sĩ'],['病人','bìngrén','Danh từ','Bệnh nhân'],
+    ['朋友','péngyou','Danh từ','Bạn bè'],['女朋友','nǚ péngyou','Danh từ','Bạn gái'],['家','jiā','Danh từ','Nhà, gia đình'],
+    ['爸爸','bàba','Danh từ','Bố'],['妈妈','māma','Danh từ','Mẹ'],['哥哥','gēge','Danh từ','Anh trai'],['姐姐','jiějie','Danh từ','Chị gái'],
+    ['弟弟','dìdi','Danh từ','Em trai'],['妹妹','mèimei','Danh từ','Em gái'],['女儿','nǚ’ér','Danh từ','Con gái']]],
+  ['Thời gian', [
+    ['今天','jīntiān','Danh từ','Hôm nay'],['明天','míngtiān','Danh từ','Ngày mai'],['昨天','zuótiān','Danh từ','Hôm qua'],
+    ['今年','jīnnián','Danh từ','Năm nay'],['现在','xiànzài','Danh từ','Bây giờ'],['每天','měi tiān','Danh từ','Mỗi ngày'],
+    ['早上','zǎoshang','Danh từ','Buổi sáng (sớm)'],['上午','shàngwǔ','Danh từ','Buổi sáng (trước trưa)'],['中午','zhōngwǔ','Danh từ','Buổi trưa'],
+    ['下午','xiàwǔ','Danh từ','Buổi chiều'],['晚上','wǎnshang','Danh từ','Buổi tối'],['星期','xīngqī','Danh từ','Tuần, thứ'],
+    ['星期日','xīngqīrì','Danh từ','Chủ nhật'],['点','diǎn','Lượng từ','Giờ (giờ đồng hồ)'],['半','bàn','Số từ','Rưỡi, một nửa'],
+    ['号','hào','Danh từ','Ngày (trong tháng)'],['岁','suì','Lượng từ','Tuổi'],['以后','yǐhòu','Danh từ','Sau khi, sau này'],
+    ['有时候','yǒu shíhou','Phó từ','Thỉnh thoảng'],['常常','chángcháng','Phó từ','Thường thường']]],
+  ['Hoạt động hằng ngày', [
+    ['起床','qǐchuáng','Động từ','Thức dậy'],['睡觉','shuìjiào','Động từ','Đi ngủ'],['休息','xiūxi','Động từ','Nghỉ ngơi'],
+    ['学习','xuéxí','Động từ','Học tập'],['工作','gōngzuò','Động từ','Làm việc'],['上课','shàng kè','Động từ','Vào học, lên lớp'],
+    ['下课','xià kè','Động từ','Tan học'],['回家','huí jiā','Động từ','Về nhà'],['去','qù','Động từ','Đi'],
+    ['做饭','zuò fàn','Động từ','Nấu ăn, nấu cơm'],['吃','chī','Động từ','Ăn'],['吃饭','chī fàn','Động từ','Ăn cơm'],['喝','hē','Động từ','Uống'],
+    ['看','kàn','Động từ','Nhìn, xem, đọc'],['看书','kàn shū','Động từ','Đọc sách'],['读书','dú shū','Động từ','Đọc sách, học'],
+    ['听歌','tīng gē','Động từ','Nghe nhạc'],['看电视','kàn diànshì','Cụm từ','Xem ti vi'],['看电影','kàn diànyǐng','Cụm từ','Xem phim'],
+    ['买','mǎi','Động từ','Mua'],['买东西','mǎi dōngxi','Cụm từ','Mua đồ, mua sắm'],['去超市','qù chāoshì','Cụm từ','Đi siêu thị']]],
+  ['Mong muốn, cảm nhận & trạng thái', [
+    ['喜欢','xǐhuan','Động từ','Thích'],['觉得','juéde','Động từ','Cảm thấy, thấy rằng'],['想','xiǎng','Động từ','Muốn, nghĩ, nhớ'],
+    ['需要','xūyào','Động từ','Cần, cần thiết'],['有','yǒu','Động từ','Có'],['没有','méiyǒu','Động từ','Không có'],
+    ['是','shì','Động từ','Là'],['在','zài','Động từ','Ở, tại'],['正在','zhèngzài','Phó từ','Đang'],
+    ['生病','shēngbìng','Động từ','Bị ốm'],['舒服','shūfu','Tính từ','Dễ chịu, khỏe'],['下雨','xià yǔ','Động từ','Mưa']]],
+  ['Địa điểm', [
+    ['学校','xuéxiào','Danh từ','Trường học'],['医院','yīyuàn','Danh từ','Bệnh viện'],['超市','chāoshì','Danh từ','Siêu thị'],
+    ['商店','shāngdiàn','Danh từ','Cửa hàng'],['公司','gōngsī','Danh từ','Công ty'],['外边','wàibian','Danh từ','Bên ngoài'],
+    ['上','shang','Danh từ','Trên (桌子上: trên bàn)']]],
+  ['Đồ vật & ăn uống', [
+    ['电脑','diànnǎo','Danh từ','Máy tính'],['手机','shǒujī','Danh từ','Điện thoại di động'],['电视','diànshì','Danh từ','Ti vi'],
+    ['电影','diànyǐng','Danh từ','Phim điện ảnh'],['书','shū','Danh từ','Sách'],['桌子','zhuōzi','Danh từ','Cái bàn'],
+    ['衣服','yīfu','Danh từ','Quần áo'],['钱','qián','Danh từ','Tiền'],['东西','dōngxi','Danh từ','Đồ vật'],
+    ['中文','Zhōngwén','Danh từ','Tiếng Trung'],['水果','shuǐguǒ','Danh từ','Hoa quả'],['苹果','píngguǒ','Danh từ','Quả táo'],
+    ['米饭','mǐfàn','Danh từ','Cơm'],['菜','cài','Danh từ','Món ăn, rau'],['饺子','jiǎozi','Danh từ','Bánh sủi cảo'],
+    ['包子','bāozi','Danh từ','Bánh bao'],['面条','miàntiáo','Danh từ','Mì sợi'],['牛奶','niúnǎi','Danh từ','Sữa bò']]],
+  ['Thời tiết & tính chất', [
+    ['天气','tiānqì','Danh từ','Thời tiết'],['热','rè','Tính từ','Nóng'],['冷','lěng','Tính từ','Lạnh'],
+    ['好','hǎo','Tính từ','Tốt, hay'],['好看','hǎokàn','Tính từ','Đẹp, dễ nhìn'],['漂亮','piàoliang','Tính từ','Xinh đẹp'],
+    ['贵','guì','Tính từ','Đắt'],['便宜','piányi','Tính từ','Rẻ'],['多','duō','Tính từ','Nhiều'],['少','shǎo','Tính từ','Ít'],
+    ['很','hěn','Phó từ','Rất']]],
+  ['Lượng từ', [
+    ['个','gè','Lượng từ','Cái, chiếc (dùng chung)'],['本','běn','Lượng từ','Quyển (sách)'],['件','jiàn','Lượng từ','Chiếc (quần áo, việc)'],
+    ['口','kǒu','Lượng từ','Miệng ăn (đếm người trong nhà)'],['名','míng','Lượng từ','(trang trọng) người: 一名学生']]],
+  ['Từ để hỏi & hư từ', [
+    ['什么','shénme','Đại từ','Gì, cái gì'],['几','jǐ','Đại từ','Mấy'],['哪儿','nǎr','Đại từ','Ở đâu'],['哪里','nǎlǐ','Đại từ','Ở đâu'],
+    ['谁','shéi','Đại từ','Ai'],['怎么','zěnme','Đại từ','Thế nào, bằng cách nào'],['这','zhè','Đại từ','Này, đây'],
+    ['吗','ma','Trợ từ','(cuối câu hỏi có/không)'],['了','le','Trợ từ','(đã xảy ra / thay đổi)'],['吧','ba','Trợ từ','Nhé, đi (rủ rê)'],
+    ['的','de','Trợ từ','Của'],['不','bù','Phó từ','Không'],['都','dōu','Phó từ','Đều'],
+    ['一起','yìqǐ','Phó từ','Cùng nhau'],['和','hé','Liên từ','Và, với'],['别','bié','Phó từ','Đừng']]]
+];
+
+/* =========================================================================
+   CẤU HÌNH CẤP NÀY cho assets/hsk.js
+   ========================================================================= */
+const LEVEL = {
+  lsKey: 'hsk1-3.0-tu-moi',
+  bo: {
+    phieu: { ten: 'Từ trong phiếu', g: VOCAB,
+      lede: `Từ dùng trong phiếu, chia ${VOCAB.length} chủ đề. Mỗi từ có câu ví dụ lấy từ chính các bài tập.` },
+    hsk1: { ten: 'HSK 1 đầy đủ · HSK Sheet', sheet: HSK1_SHEET,
+      lede: `Đủ 300 từ HSK 1 (bản 3.0), chia ${HSK1_SHEET.length} nhóm, lấy từ <a href="https://hsk.zira.vn/" target="_blank" rel="noopener">HSK Sheet</a>. Dòng chữ nhỏ dưới nghĩa là nghĩa tiếng Anh. Câu ví dụ lấy từ HSK Sheet, không có thì lấy từ các bài trong phiếu.` }
+  },
+  meo: MEO1,
+  meoNhom: HSK1_SHEET,
+  meoLede: 'chữ Hán có trong 300 từ HSK 1',
+  facts() {
+    $('#f-vocab').textContent = demTu(BO_TU.phieu.g);
+    $('#f-hsk1').textContent = `${demTu(BO_TU.hsk1.g)} từ · ${Object.keys(MEO1).length} chữ`;
+  }
+};
+</script>
+<script src="../assets/hsk.js"></script>
+</body>
+</html>

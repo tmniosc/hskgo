@@ -1,0 +1,46 @@
+# Đăng trang lên GitHub Pages mỗi lần đẩy lên main. Site là file tĩnh, không có
+# bước dựng: chỉ gom file về đúng chỗ, giống hệt đường dẫn serve.py dùng trên máy.
+#   src/...  ->  /...   (giống hệt đường dẫn serve.py dùng trên máy)
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gom file vào _site
+        run: |
+          cp -r src _site
+          touch _site/.nojekyll
+          ls -la _site
+      # Pages cho trình duyệt giữ file 10 phút. Gắn mã commit vào mọi link .js/.css nội bộ
+      # trong HTML (src="app.js" -> src="app.js?v=abc1234") để mỗi lần đăng là trình duyệt
+      # tải bản mới ngay. Link ngoài (có "://") và link đã có "?" thì để nguyên.
+      - name: Gắn phiên bản vào link JS/CSS
+        run: |
+          v="${GITHUB_SHA::7}"
+          find _site -name '*.html' -exec sed -i -E \
+            "s#((src|href)=\"[^\":?]+\.(js|css))\"#\1?v=$v\"#g" {} +
+          grep -rhoE '(src|href)="[^"]+\?v=[^"]+"' _site --include='*.html' | sort | uniq -c | head -20
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
