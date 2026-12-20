@@ -86,25 +86,27 @@ Object.entries(LEVEL.bo).forEach(([k, b]) => {
   BO_TU[k] = { ...b, g, ten: `${b.ten} (${demTu(g)})` };
 });
 const partsLT = [];   // Từ mới, Mẹo nhớ chữ Hán: thuộc Phần 1 · Lý thuyết
-partsLT.push(`<section id="tu-moi" data-title="Từ mới" data-mode="xem"><h2><span class="no">词</span>Từ mới</h2>
-  <p class="lede"><span id="v-lede"></span> <b>Xem từ vựng</b> để học. <b>Luyện gõ</b> để tự kiểm tra: đọc nghĩa rồi gõ chữ Hán, hoặc gõ pinyin nếu máy chưa có bộ gõ tiếng Trung. Kết quả được lưu trên máy này, dùng chung cho cả hai bộ từ.</p>
+// Bảng từ mới dựng cho hai mục: "Từ mới" (xem để học, ở Lý thuyết) và "Luyện gõ từ mới" (gõ để tự kiểm tra, ở Luyện tập).
+// Hai mục dùng chung kết quả gõ (st.kq): bảng xem tô xanh/đỏ theo kết quả gõ.
+const bangTuHtml = (id, go) => `<section id="${id}" class="bang-tu" data-title="${go ? 'Luyện gõ từ mới' : 'Từ mới'}"><h2><span class="no">${go ? '打' : '词'}</span>${go ? 'Luyện gõ từ mới' : 'Từ mới'}</h2>
+  <p class="lede"><span class="v-lede"></span> ${go
+    ? 'Đọc nghĩa rồi gõ chữ Hán, hoặc gõ pinyin nếu máy chưa có bộ gõ tiếng Trung. Bấm <b>Enter</b> để chấm và sang từ kế tiếp. Kết quả được lưu trên máy này.'
+    : 'Xem để học; bấm <b>Che nghĩa</b> hoặc <b>Che pinyin</b> để tự nhớ. Tự kiểm tra bằng cách gõ ở mục <a href="#luyen-go">Luyện gõ từ mới</a> trong phần Luyện tập.'}</p>
   <div class="vbar no-print">
-    <div class="seg"><button class="btn active" type="button" data-mode="xem">Xem từ vựng</button><button class="btn" type="button" data-mode="go">Luyện gõ</button></div>
-    <select id="v-set" aria-label="Bộ từ">${Object.entries(BO_TU).map(([k, b]) => `<option value="${k}">${esc(b.ten)}</option>`).join('')}</select>
-    <select id="v-group" aria-label="Chủ đề"></select>
-    <input id="v-search" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa (gõ không dấu cũng được)…">
+    <select class="v-set" aria-label="Bộ từ">${Object.entries(BO_TU).map(([k, b]) => `<option value="${k}">${esc(b.ten)}</option>`).join('')}</select>
+    <select class="v-group" aria-label="Chủ đề"></select>
+    <input class="v-search" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa (gõ không dấu cũng được)…">
   </div>
   <div class="vbar no-print">
-    <button class="btn xem-only" id="v-hide-mean" type="button">Che nghĩa</button>
-    <button class="btn xem-only" id="v-hide-py" type="button">Che pinyin</button>
-    <button class="btn" id="v-weak" type="button">Chỉ từ chưa thuộc</button>
-    <button class="btn" id="v-shuffle" type="button">Xáo trộn</button>
-    <button class="btn go-only" id="v-autosay" type="button">Tự đọc khi đúng: Bật</button>
-    <span class="fs"><button class="btn" id="v-fs-down" type="button" aria-label="Giảm cỡ chữ">A−</button><span id="v-fs">22 px</span><button class="btn" id="v-fs-up" type="button" aria-label="Tăng cỡ chữ">A+</button></span>
-    <button class="btn go-only" id="v-reset" type="button">Đặt lại kết quả</button>
+    ${go ? '' : '<button class="btn v-hide-mean" type="button">Che nghĩa</button>\n    <button class="btn v-hide-py" type="button">Che pinyin</button>'}
+    <button class="btn v-weak" type="button">Chỉ từ chưa thuộc</button>
+    <button class="btn v-shuffle" type="button">Xáo trộn</button>
+    ${go ? '<button class="btn v-autosay" type="button">Tự đọc khi đúng: Bật</button>\n    <button class="btn v-reset" type="button">Đặt lại kết quả</button>' : ''}
   </div>
-  <div class="vstat" id="v-stat"></div>
-  <div id="vocab"></div></section>`);
+  <div class="vstat v-stat"></div>
+  <div class="vocab-box"></div></section>`;
+const tuMoiHtml = bangTuHtml('tu-moi', false);
+parts.unshift(bangTuHtml('luyen-go', true));   // mục đầu của phần Luyện tập
 
 // Mẹo nhớ chữ Hán (data/meo-chu-han.js)
 partsLT.push(`<section id="meo" data-title="Mẹo nhớ chữ Hán"><h2><span class="no">字</span>Mẹo nhớ chữ Hán</h2>
@@ -119,7 +121,9 @@ partsLT.push(`<section id="meo" data-title="Mẹo nhớ chữ Hán"><h2><span cl
   <div id="meo-list"></div></section>`);
 
 $('#content').innerHTML = parts.join('');
-{ const lt = $('#ly-thuyet'); if (lt) lt.insertAdjacentHTML('afterend', partsLT.join('')); else $('#content').insertAdjacentHTML('afterbegin', partsLT.join('')); }
+// Lý thuyết xếp từ nhỏ đến lớn: chữ (Mẹo nhớ chữ Hán) → từ (Từ mới) → câu (Bảng nhãn, Ngữ pháp, Động từ) → bài (Bài học, Luyện nói)
+partsLT.push(tuMoiHtml);
+{ const lt = $('#ly-thuyet'); if (lt) lt.insertAdjacentHTML('beforebegin', partsLT.join('')); else $('#content').insertAdjacentHTML('afterbegin', partsLT.join('')); }
 
 /* =========================================================================
    BẢNG TỪ MỚI: Xem / Luyện gõ (ý tưởng từ hsk.zira.vn, làm lại cho phiếu này)
@@ -159,12 +163,10 @@ TAT_CA_TU.forEach(h => {
 
 // Trạng thái, lưu trong trình duyệt
 const LS_KEY = LEVEL.lsKey;
-const st = { mode: 'xem', kq: {}, fs: 22, autosay: true, set: Object.keys(BO_TU)[0], nho: {} };
+const st = { kq: {}, autosay: true, set: Object.keys(BO_TU)[0], setGo: Object.keys(BO_TU)[0], nho: {} };
 try { Object.assign(st, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (e) { /* bỏ qua */ }
-if (!BO_TU[st.set]) st.set = Object.keys(BO_TU)[0];
-const boTu = () => BO_TU[st.set].g;
+delete st.fs; delete st.mode;   // cỡ chữ bảng từ giờ cố định; xem và gõ đã tách thành hai mục
 const luu = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(st)); } catch (e) { /* trình duyệt chặn lưu */ } };
-let xaoTron = null;   // null = thứ tự gốc; ngược lại: { nhóm: [chỉ số đã xáo] }
 
 // Mẹo của từng chữ trong một từ, để làm tooltip
 const MEO_TIP = LEVEL.meoTip || LEVEL.meo;
@@ -178,86 +180,135 @@ function viDuHtml(h, che, rieng) {
   return `<span class="zh" lang="zh-CN">${cau}</span>${v.vi ? `<span class="vi">${esc(v.vi)}</span>` : ''}<span class="tags">${inb}</span>`;
 }
 
-function renderVocab() {
-  const go = st.mode === 'go';
-  const hideMean = $('#v-hide-mean').classList.contains('active');
-  const hidePy = $('#v-hide-py').classList.contains('active');
-  $('#tu-moi').dataset.mode = st.mode;
-  document.querySelectorAll('#tu-moi .seg .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === st.mode));
-  $('#vocab').style.setProperty('--vz', st.fs + 'px');
-  $('#v-fs').textContent = st.fs + ' px';
-  $('#v-autosay').textContent = 'Tự đọc khi đúng: ' + (st.autosay ? 'Bật' : 'Tắt');
-  $('#v-set').value = st.set;
-  $('#v-lede').innerHTML = BO_TU[st.set].lede;
-  let stt = 0;
-  $('#vocab').innerHTML = boTu().map(([nhom, list], gi) => {
-    const thuTu = xaoTron ? xaoTron[gi] : list.map((_, i) => i);
-    const head = go
-      ? '<th class="num">#</th><th>Nghĩa</th><th>Gõ chữ Hán / pinyin</th><th class="ex">Ví dụ trong phiếu</th><th class="sp"></th>'
-      : '<th class="num">#</th><th>Chữ Hán</th><th>Pinyin</th><th>Nghĩa</th><th class="ex">Ví dụ trong phiếu</th><th class="sp"></th>';
-    const rows = thuTu.map(i => {
-      const [h, p, t, m, ex, exVi] = list[i];
-      const rieng = ex ? { zh: ex, vi: exVi } : null;
-      stt++;
-      const kq = st.kq[h];
-      const cls = kq ? (kq.ok ? 'ok' : 'bad') : '';
-      const key = boDau(`${h} ${p} ${m} ${t}`) + ' ' + normPy(p);
-      const nghia = `${hideMean && !go ? blank(esc(m)) : esc(m)}<span class="wt">${esc(t)}</span>`;
-      const cells = go
-        ? `<td class="mean">${nghia}</td>
-           <td><div class="gocell"><input class="go" lang="zh-CN" autocomplete="off" spellcheck="false" data-h="${esc(h)}" data-p="${esc(p)}"
-                 value="${kq ? esc(kq.v) : ''}" placeholder="chữ Hán / pinyin" aria-label="Gõ chữ Hán cho: ${esc(m)}">
-               <span class="mark ${cls}">${kq ? (kq.ok ? (kq.py ? '✓ PINYIN' : '✓') : '✗') : ''}</span>
-               ${blank(`${zh(h)} ${py(p)}`)}</div></td>
-           <td class="ex">${viDuHtml(h, true, rieng)}</td>`
-        : `<td class="hz" title="${esc(meoTip(h))}">${zh(h)}</td><td class="pyc">${hidePy ? blank(py(p)) : py(p)}</td>
-           <td class="mean">${nghia}</td><td class="ex">${viDuHtml(h, false, rieng)}</td>`;
-      return `<tr class="${cls}" data-h="${esc(h)}" data-k="${esc(key)}"><td class="num">${stt}</td>${cells}<td class="sp">${say(h)}</td></tr>`;
+// Một bảng từ (xem hoặc gõ) gắn vào một mục; mỗi bảng nhớ bộ từ đang chọn riêng (st.set / st.setGo).
+const BANG = [];
+function taoBangTu(sec, go) {
+  const q = s => sec.querySelector(s);
+  const khoa = go ? 'setGo' : 'set';
+  if (!BO_TU[st[khoa]]) st[khoa] = Object.keys(BO_TU)[0];
+  const boTu = () => BO_TU[st[khoa]].g;
+  const bat = s => !!q(s) && q(s).classList.contains('active');
+  let xaoTron = null;   // null = thứ tự gốc; ngược lại: [nhóm][chỉ số đã xáo]
+  const box = q('.vocab-box');
+
+  function render() {
+    const hideMean = bat('.v-hide-mean'), hidePy = bat('.v-hide-py');
+    if (go) q('.v-autosay').textContent = 'Tự đọc khi đúng: ' + (st.autosay ? 'Bật' : 'Tắt');
+    q('.v-set').value = st[khoa];
+    q('.v-lede').innerHTML = BO_TU[st[khoa]].lede;
+    let stt = 0;
+    box.innerHTML = boTu().map(([nhom, list], gi) => {
+      const thuTu = xaoTron ? xaoTron[gi] : list.map((_, i) => i);
+      const head = go
+        ? '<th class="num">#</th><th>Nghĩa</th><th>Gõ chữ Hán / pinyin</th><th class="ex">Ví dụ trong phiếu</th><th class="sp"></th>'
+        : '<th class="num">#</th><th>Chữ Hán</th><th>Pinyin</th><th>Nghĩa</th><th class="ex">Ví dụ trong phiếu</th><th class="sp"></th>';
+      const rows = thuTu.map(i => {
+        const [h, p, t, m, ex, exVi] = list[i];
+        const rieng = ex ? { zh: ex, vi: exVi } : null;
+        stt++;
+        const kq = st.kq[h];
+        const cls = kq ? (kq.ok ? 'ok' : 'bad') : '';
+        const key = boDau(`${h} ${p} ${m} ${t}`) + ' ' + normPy(p);
+        const nghia = `${hideMean ? blank(esc(m)) : esc(m)}<span class="wt">${esc(t)}</span>`;
+        const cells = go
+          ? `<td class="mean">${esc(m)}<span class="wt">${esc(t)}</span></td>
+             <td><div class="gocell"><input class="go" lang="zh-CN" autocomplete="off" spellcheck="false" data-h="${esc(h)}" data-p="${esc(p)}"
+                   value="${kq ? esc(kq.v) : ''}" placeholder="chữ Hán / pinyin" aria-label="Gõ chữ Hán cho: ${esc(m)}">
+                 <span class="mark ${cls}">${kq ? (kq.ok ? (kq.py ? '✓ PINYIN' : '✓') : '✗') : ''}</span>
+                 ${blank(`${zh(h)} ${py(p)}`)}</div></td>
+             <td class="ex">${viDuHtml(h, true, rieng)}</td>`
+          : `<td class="hz" title="${esc(meoTip(h))}">${zh(h)}</td><td class="pyc">${hidePy ? blank(py(p)) : py(p)}</td>
+             <td class="mean">${nghia}</td><td class="ex">${viDuHtml(h, false, rieng)}</td>`;
+        return `<tr class="${cls}" data-h="${esc(h)}" data-k="${esc(key)}"><td class="num">${stt}</td>${cells}<td class="sp">${say(h)}</td></tr>`;
+      }).join('');
+      return `<h3 data-g="${gi}">${esc(nhom)} <span class="py">(${list.length})</span></h3>
+        <div class="table-wrap" data-g="${gi}"><table class="vocab"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }).join('');
-    return `<h3 data-g="${gi}">${esc(nhom)} <span class="py">(${list.length})</span></h3>
-      <div class="table-wrap" data-g="${gi}"><table class="vocab"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
-  }).join('');
-  filterVocab();
-  thongKe();
-  wireSay();
-}
+    loc();
+    thongKe();
+    wireSay();
+  }
 
-function filterVocab() {
-  const raw = $('#v-search').value.trim(), q = boDau(raw), qp = normPy(raw);
-  const g = $('#v-group').value, weak = $('#v-weak').classList.contains('active');
-  document.querySelectorAll('#vocab .table-wrap').forEach(wrap => {
-    let shown = 0;
-    const dungNhom = g === '' || wrap.dataset.g === g;
-    wrap.querySelectorAll('tbody tr').forEach(tr => {
-      const h = tr.dataset.h;
-      const ok = dungNhom && (!raw || tr.dataset.k.includes(q) || (qp && tr.dataset.k.includes(qp)) || h.includes(raw))
-                 && !(weak && st.kq[h] && st.kq[h].ok);
-      tr.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+  function loc() {
+    const raw = q('.v-search').value.trim(), qq = boDau(raw), qp = normPy(raw);
+    const g = q('.v-group').value, weak = bat('.v-weak');
+    box.querySelectorAll('.table-wrap').forEach(wrap => {
+      let shown = 0;
+      const dungNhom = g === '' || wrap.dataset.g === g;
+      wrap.querySelectorAll('tbody tr').forEach(tr => {
+        const h = tr.dataset.h;
+        const ok = dungNhom && (!raw || tr.dataset.k.includes(qq) || (qp && tr.dataset.k.includes(qp)) || h.includes(raw))
+                   && !(weak && st.kq[h] && st.kq[h].ok);
+        tr.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      wrap.style.display = shown ? '' : 'none';
+      wrap.previousElementSibling.style.display = shown ? '' : 'none';
     });
-    wrap.style.display = shown ? '' : 'none';
-    wrap.previousElementSibling.style.display = shown ? '' : 'none';
-  });
-}
+  }
 
-function thongKe() {
-  const ds = boTu().flatMap(g => g[1].map(w => w[0])), n = ds.length;
-  const vals = ds.map(h => st.kq[h]).filter(Boolean);
-  const dung = vals.filter(k => k.ok).length, sai = vals.length - dung;
-  $('#v-stat').innerHTML = `<span><b>${n}</b> từ</span><span>Đã gõ <b>${vals.length}</b></span>
-    <span>Đúng <b>${dung}</b></span><span class="bad">Sai <b class="bad">${sai}</b></span>
-    <span>Đã thuộc <b>${Math.round(100 * dung / n)}%</b></span><span class="bar"><i style="width:${100 * dung / n}%"></i></span>`;
-}
-function napNhom() {
-  $('#v-group').innerHTML = `<option value="">Tất cả chủ đề</option>` +
-    boTu().map((g, i) => `<option value="${i}">${esc(g[0])} (${g[1].length})</option>`).join('');
+  function thongKe() {
+    const ds = boTu().flatMap(g => g[1].map(w => w[0])), n = ds.length;
+    const vals = ds.map(h => st.kq[h]).filter(Boolean);
+    const dung = vals.filter(k => k.ok).length, sai = vals.length - dung;
+    q('.v-stat').innerHTML = `<span><b>${n}</b> từ</span><span>Đã gõ <b>${vals.length}</b></span>
+      <span>Đúng <b>${dung}</b></span><span class="bad">Sai <b class="bad">${sai}</b></span>
+      <span>Đã thuộc <b>${Math.round(100 * dung / n)}%</b></span><span class="bar"><i style="width:${100 * dung / n}%"></i></span>`;
+  }
+  function napNhom() {
+    q('.v-group').innerHTML = `<option value="">Tất cả chủ đề</option>` +
+      boTu().map((g, i) => `<option value="${i}">${esc(g[0])} (${g[1].length})</option>`).join('');
+  }
+  // Bảng xem: tô lại một hàng khi kết quả gõ của từ đó đổi
+  function danhDau(h) {
+    if (go) return;
+    const kq = st.kq[h];
+    box.querySelectorAll(`tr[data-h="${CSS.escape(h)}"]`).forEach(tr => { tr.className = kq ? (kq.ok ? 'ok' : 'bad') : ''; });
+  }
+
+  q('.v-set').addEventListener('change', e => {
+    st[khoa] = e.target.value; luu();
+    xaoTron = null; q('.v-shuffle').classList.remove('active');
+    napNhom(); render();
+  });
+  q('.v-search').addEventListener('input', loc);
+  q('.v-group').addEventListener('change', loc);
+  ['.v-hide-mean', '.v-hide-py'].forEach(s => q(s) && q(s).addEventListener('click', e => { e.currentTarget.classList.toggle('active'); render(); }));
+  q('.v-weak').addEventListener('click', e => { e.currentTarget.classList.toggle('active'); loc(); });
+  q('.v-shuffle').addEventListener('click', e => {
+    const on = e.currentTarget.classList.toggle('active');
+    xaoTron = on ? boTu().map(g => g[1].map((_, i) => i).sort(() => Math.random() - .5)) : null;
+    render();
+  });
+  if (go) {
+    q('.v-autosay').addEventListener('click', () => { st.autosay = !st.autosay; luu(); render(); });
+    q('.v-reset').addEventListener('click', () => {
+      if (!confirm('Xoá toàn bộ kết quả luyện gõ đã lưu trên máy này?')) return;
+      st.kq = {}; luu(); BANG.forEach(b => b.render());
+    });
+    box.addEventListener('input', e => { if (e.target.matches('input.go') && !e.isComposing) cham(e.target, false); });
+    box.addEventListener('compositionend', e => { if (e.target.matches('input.go')) cham(e.target, false); });
+    box.addEventListener('change', e => { if (e.target.matches('input.go')) cham(e.target, true); });
+    box.addEventListener('keydown', e => {
+      if (!e.target.matches('input.go') || e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault();
+      cham(e.target, true);
+      const all = [...box.querySelectorAll('input.go')].filter(x => x.offsetParent);
+      const next = all[all.indexOf(e.target) + 1];
+      if (next) next.focus();
+    });
+  }
+  napNhom();
+  render();
+  return { render, thongKe, danhDau };
 }
 
 // Chấm một ô gõ. cuoi = true khi bấm Enter hoặc rời ô (lúc đó chấm cả pinyin).
 function cham(inp, cuoi) {
   const h = inp.dataset.h, p = inp.dataset.p, v = inp.value.trim();
   const tr = inp.closest('tr'), mark = tr.querySelector('.mark');
-  if (!v) { delete st.kq[h]; tr.className = ''; mark.className = 'mark'; mark.textContent = ''; luu(); thongKe(); return; }
+  const xong = () => { luu(); BANG.forEach(b => { b.thongKe(); b.danhDau(h); }); };
+  if (!v) { delete st.kq[h]; tr.className = ''; mark.className = 'mark'; mark.textContent = ''; xong(); return; }
   const coHan = /[\u3400-\u9fff]/.test(v);
   if (!cuoi && !(coHan && [...v.replace(/[\s，。,.？?！!]/g, '')].length >= [...h].length)) return;   // chờ gõ đủ chữ
   const truoc = st.kq[h];
@@ -266,43 +317,9 @@ function cham(inp, cuoi) {
   tr.className = ok ? 'ok' : 'bad';
   mark.className = 'mark ' + (ok ? 'ok' : 'bad');
   mark.textContent = ok ? (coHan ? '✓' : '✓ PINYIN') : '✗';
-  luu(); thongKe();
+  xong();
   if (ok && st.autosay && !(truoc && truoc.ok && truoc.v === v)) docTo(h);
 }
-$('#vocab').addEventListener('input', e => { if (e.target.matches('input.go') && !e.isComposing) cham(e.target, false); });
-$('#vocab').addEventListener('compositionend', e => { if (e.target.matches('input.go')) cham(e.target, false); });
-$('#vocab').addEventListener('change', e => { if (e.target.matches('input.go')) cham(e.target, true); });
-$('#vocab').addEventListener('keydown', e => {
-  if (!e.target.matches('input.go') || e.key !== 'Enter' || e.isComposing) return;
-  e.preventDefault();
-  cham(e.target, true);
-  const all = [...document.querySelectorAll('#vocab input.go')].filter(x => x.offsetParent);
-  const next = all[all.indexOf(e.target) + 1];
-  if (next) next.focus();
-});
-
-$('#v-set').addEventListener('change', e => {
-  st.set = e.target.value; luu();
-  xaoTron = null; $('#v-shuffle').classList.remove('active');
-  napNhom(); renderVocab();
-});
-$('#v-search').addEventListener('input', filterVocab);
-$('#v-group').addEventListener('change', filterVocab);
-['#v-hide-mean', '#v-hide-py'].forEach(s => $(s).addEventListener('click', e => { e.currentTarget.classList.toggle('active'); renderVocab(); }));
-$('#v-weak').addEventListener('click', e => { e.currentTarget.classList.toggle('active'); filterVocab(); });
-document.querySelectorAll('#tu-moi .seg .btn').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; luu(); renderVocab(); }));
-$('#v-shuffle').addEventListener('click', e => {
-  const on = e.currentTarget.classList.toggle('active');
-  xaoTron = on ? boTu().map(g => g[1].map((_, i) => i).sort(() => Math.random() - .5)) : null;
-  renderVocab();
-});
-$('#v-autosay').addEventListener('click', () => { st.autosay = !st.autosay; luu(); renderVocab(); });
-$('#v-fs-down').addEventListener('click', () => { st.fs = Math.max(14, st.fs - 2); luu(); renderVocab(); });
-$('#v-fs-up').addEventListener('click', () => { st.fs = Math.min(40, st.fs + 2); luu(); renderVocab(); });
-$('#v-reset').addEventListener('click', () => {
-  if (!confirm('Xoá toàn bộ kết quả luyện gõ đã lưu trên máy này?')) return;
-  st.kq = {}; luu(); renderVocab();
-});
 
 /* =========================================================================
    MẸO NHỚ CHỮ HÁN: thẻ theo nhóm của HSK Sheet, chữ nào gặp trước đứng trước
@@ -475,7 +492,7 @@ const tocItem = s => {
 const moc = $('#luyen-tap');
 const secLT = secs.filter(s => moc && (s.compareDocumentPosition(moc) & Node.DOCUMENT_POSITION_FOLLOWING)), secLuyen = secs.filter(s => !secLT.includes(s));
 $('#toc').innerHTML =
-  (secLT.length ? `<a class="toc-h" href="#lt">Lý thuyết</a><ol>${secLT.map(tocItem).join('')}</ol>` : '') +
+  (secLT.length ? `<a class="toc-h" href="#${secLT[0].id}">Lý thuyết</a><ol>${secLT.map(tocItem).join('')}</ol>` : '') +
   `<a class="toc-h" href="#luyen-tap">Luyện tập</a><ol>${secLuyen.map(tocItem).join('')}</ol>`;
 const links = [...document.querySelectorAll('#toc a')];
 const io = new IntersectionObserver(es => {
@@ -485,8 +502,7 @@ secs.forEach(s => io.observe(s));
 
 $('#f-count').textContent = B3.length + B2.length + B1.a.length + B4.length + B5.length + B6.length + B7.length + B8.length + B9.length;
 if (LEVEL.facts) LEVEL.facts();
-napNhom();
-renderVocab();
+BANG.push(taoBangTu($('#tu-moi'), false), taoBangTu($('#luyen-go'), true));
 renderMeo();
 wireSay();
 updateMeter();

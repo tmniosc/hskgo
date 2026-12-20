@@ -6,12 +6,12 @@ Mỗi trang có hai phần: **lý thuyết** ở trên (học theo câu: khối 
 | Đường dẫn | Lý thuyết | Luyện tập |
 |---|---|---|
 | `/` | Danh sách các cấp | |
-| `/hsk1/` | 15 bài học, 14 mục ngữ pháp, 11 nhóm động từ, 6 bài luyện nói (953 câu); 300 từ (HSK Sheet, hsk.zira.vn), luyện gõ; mẹo nhớ 248 chữ | 9 bài |
-| `/hsk2/` | 14 mục ngữ pháp, 4 nhóm động từ (211 câu); 200 từ mới (đề cương 2025) + bảng ôn HSK 1, luyện gõ; mẹo nhớ 123 chữ mới | 9 bài |
-| `/hsk3/` | 11 mục ngữ pháp, 4 nhóm động từ (136 câu); 500 từ mới (đề cương 2025) + bảng ôn HSK 1–2; mẹo nhớ 284 chữ mới | 9 bài |
-| `/hsk4/` | 8 mục ngữ pháp, 2 nhóm động từ (80 câu); 1000 từ mới (đề cương 2025) + bảng ôn HSK 1–3; mẹo nhớ 441 chữ mới | 9 bài |
-| `/hsk5/` | 6 mục ngữ pháp (30 câu); 1600 từ mới (đề cương 2025) + bảng ôn HSK 1–4; mẹo nhớ 431 chữ mới | 9 bài |
-| `/hsk6/` | 5 mục ngữ pháp (25 câu) | sắp có |
+| `/hsk1/` | 15 bài học, 14 mục ngữ pháp, 11 nhóm động từ, 6 bài luyện nói (953 câu); 300 từ (HSK Sheet, hsk.zira.vn); mẹo nhớ 248 chữ | luyện gõ từ mới + 9 bài |
+| `/hsk2/` | 14 mục ngữ pháp, 4 nhóm động từ (211 câu); 200 từ mới (đề cương 2025) + bảng ôn HSK 1; mẹo nhớ 123 chữ mới | luyện gõ từ mới + 9 bài |
+| `/hsk3/` | 11 mục ngữ pháp, 4 nhóm động từ (136 câu); 500 từ mới (đề cương 2025) + bảng ôn HSK 1–2; mẹo nhớ 284 chữ mới | luyện gõ từ mới + 9 bài |
+| `/hsk4/` | 8 mục ngữ pháp, 2 nhóm động từ (80 câu); 1000 từ mới (đề cương 2025) + bảng ôn HSK 1–3; mẹo nhớ 441 chữ mới | luyện gõ từ mới + 9 bài |
+| `/hsk5/` | 6 mục ngữ pháp (30 câu); 1600 từ mới (đề cương 2025) + bảng ôn HSK 1–4; mẹo nhớ 431 chữ mới | luyện gõ từ mới + 9 bài |
+| `/hsk6/` | 5 mục ngữ pháp (25 câu); 1800 từ mới (đề cương 2025) + bảng ôn HSK 1–5; mẹo nhớ 413 chữ mới | luyện gõ từ mới + 9 bài |
 
 Phần lý thuyết là kiến thức của trang cũ `xuexi_hanyu` (zh-svo · phân tích câu, zh-chunks · học theo từ),
 chia theo cấp: mỗi câu tách sẵn từng từ, pinyin trên từng chữ, nhãn chức vụ (chủ ngữ, vị ngữ, tân ngữ,
@@ -23,14 +23,14 @@ Nhóm ghi nhiều cấp (HSK2–4, HSK1–3) nằm ở trang của cấp thấp 
 ```
 src/
   index.html             danh sách cấp
-  hsk1/ … hsk5/          trang có cả lý thuyết và luyện tập: dữ liệu bài tập + cấu hình LEVEL
-  hsk6/                  trang mới có lý thuyết
+  hsk1/ … hsk6/          mỗi trang: lý thuyết (mẹo nhớ chữ → từ mới → bảng nhãn → ngữ pháp → động từ → bài học → luyện nói)
+                         và luyện tập (luyện gõ từ mới + 9 bài); dữ liệu bài tập + cấu hình LEVEL
   assets/hsk.css         theme chung (noir, Google Sans, góc vuông)
   assets/hsk.js          phần luyện tập: 9 bài, bảng từ mới, luyện gõ, mẹo nhớ
   assets/lythuyet.js     phần lý thuyết
   assets/hanyu-syntax.js phân tích cú pháp câu (lấy nguyên từ xuexi_hanyu)
-  data/hsk1-300.js … hsk5-1600-4.js  danh sách từ của từng cấp (HSK 5 chia 4 tệp)
-  data/meo-hsk1.js … meo-hsk5-2.js   mẹo nhớ chữ Hán mới của từng cấp (HSK 5 chia 2 tệp)
+  data/hsk1-300.js … hsk6-1800-5.js  danh sách từ của từng cấp (HSK 5 chia 4 tệp, HSK 6 chia 5 tệp)
+  data/meo-hsk1.js … meo-hsk6-2.js   mẹo nhớ chữ Hán mới của từng cấp (HSK 5, HSK 6 chia 2 tệp)
   data/lythuyet-hskN.js           lý thuyết từng cấp: nhóm, câu đã tách từ, từ điển
   data/hanyu-pos.js               bảng từ loại tính sẵn trên cả kho câu (để phân tích giống bản gốc)
 tools/

@@ -11,13 +11,14 @@
 <header class="top">
   <div class="top-inner">
     <h1>Học HSK 6 · 3.0 <span class="zh">汉语水平考试</span></h1>
-    <p class="summary">Phần lý thuyết của HSK 6: các điểm ngữ pháp, mỗi câu tách sẵn từng từ, pinyin trên từng chữ và nhãn chức vụ dưới mỗi từ.
-      Phần luyện tập (9 bài, bảng từ mới, mẹo nhớ chữ Hán) của cấp này sắp có.</p>
+    <p class="summary">HSK 6 thêm 1800 từ mới so với HSK 1–5 (tổng 5400 từ). Phần lý thuyết ở trên: mẹo nhớ 413 chữ Hán mới, bảng 1800 từ mới và bảng ôn HSK 1–5, ngữ pháp học theo câu.
+      Phần luyện tập ở dưới: luyện gõ từ mới và 9 bài (nối từ, điền chữ Hán, trắc nghiệm, điền từ, sửa lỗi, sắp xếp câu, dịch, đọc hiểu, viết đoạn văn). <strong>Bấm vào ô trống</strong> để xem đáp án, bấm lần nữa để ẩn.</p>
     <div class="facts">
-      <span class="fact done"><b>Trạng thái</b> lý thuyết</span>
-      <span class="fact"><b>Mục</b> <span id="f-muc">–</span></span>
-      <span class="fact"><b>Câu</b> <span id="f-cau">–</span></span>
-      <span class="fact"><b>Luyện tập</b> sắp có</span>
+      <span class="fact done"><b>Trạng thái</b> lý thuyết · luyện tập</span>
+      <span class="fact"><b>Bài</b> 9</span>
+      <span class="fact"><b>Câu</b> <span id="f-count">–</span></span>
+      <span class="fact"><b>Từ mới</b> <span id="f-vocab">–</span></span>
+      <span class="fact"><b>Chữ mới</b> <span id="f-chu">–</span></span>
       <span class="fact"><b>Cập nhật</b> 2026-12-20</span>
     </div>
   </div>
@@ -32,25 +33,192 @@
   <div class="card-head">Phần 1 · Lý thuyết</div>
   <div id="ly-thuyet"></div>
   <div class="card-head part-head" id="luyen-tap">Phần 2 · Luyện tập</div>
-  <div class="callout"><p>Bài luyện tập, bảng từ mới và mẹo nhớ chữ Hán của HSK 6 sắp có.</p></div>
-  <a class="next-level prev-level no-print" href="../hsk5/"><small>Ôn lại</small>← HSK 5</a>
-  <footer><a class="home" href="../">HSK GO</a> · HSK 6 · 3.0 — lý thuyết · 2026-12-20</footer>
+  <div class="callout">
+    <p>Mỗi ô <span class="blank" role="button" tabindex="0" data-demo="1"><span class="q"></span><span class="a"><span class="zh">与其…不如…</span> <span class="py">yǔqí… bùrú…</span></span></span> là một chỗ trống. Tự làm trong đầu hoặc ra giấy trước, rồi <strong>bấm vào ô</strong> để xem đáp án. Có thể dùng phím <b>Tab</b> để chuyển ô và <b>Enter</b> để mở.</p>
+    <p>Bài 3 có thể bấm thẳng vào phương án A/B/C/D để thử. Bài 9 có ô viết và bộ đếm số chữ Hán. Nút <span class="say" aria-hidden="true">NGHE</span> đọc to câu tiếng Trung, nếu máy có giọng đọc tiếng Trung.</p>
+  </div>
+  <div class="callout warn">
+    <div class="label">Ngữ pháp trọng tâm của HSK 6</div>
+    <p><span class="zh">与其…不如…</span> · <span class="zh">之所以…是因为…</span> · <span class="zh">即便 / 就算…也…</span> · <span class="zh">除非…否则 / 才…</span> · <span class="zh">凡是…都…</span> · <span class="zh">要么…要么…</span> · <span class="zh">以免</span> · <span class="zh">以便</span> · <span class="zh">不禁</span> · <span class="zh">不料</span> · <span class="zh">未必</span> · <span class="zh">毫无 / 毫不</span> · <span class="zh">难免</span> · <span class="zh">至于</span> · <span class="zh">明明…却…</span> · <span class="zh">总算</span> · <span class="zh">再三</span></p>
+  </div>
+  <div id="content"></div>
+  <a class="next-level prev-level no-print" href="../hsk5/"><small>Ôn lại</small>← HSK 5 · 1600 từ</a>
+  <footer><a class="home" href="../">HSK GO</a> · HSK 6 · 3.0 — lý thuyết và luyện tập · 2026-12-20</footer>
 </main>
 <aside class="side right">
-  <div class="label">Cấp</div>
+  <div class="label">Công cụ</div>
   <div class="tools">
-    <a class="btn" href="../hsk5/">← HSK 5</a>
+    <button class="btn" id="b-show">Hiện tất cả đáp án</button>
+    <button class="btn" id="b-hide">Ẩn tất cả đáp án</button>
   </div>
+  <div class="meter"><span id="m-text">Đã mở 0 đáp án</span><div class="bar"><i id="m-bar"></i></div></div>
 </aside>
 </div>
 
+<script src="../data/hsk1-300.js"></script>
+<script src="../data/hsk2-200.js"></script>
+<script src="../data/hsk3-500.js"></script>
+<script src="../data/hsk4-1000.js"></script>
+<script src="../data/hsk5-1600-1.js"></script>
+<script src="../data/hsk5-1600-2.js"></script>
+<script src="../data/hsk5-1600-3.js"></script>
+<script src="../data/hsk5-1600-4.js"></script>
+<script src="../data/hsk6-1800-1.js"></script>
+<script src="../data/hsk6-1800-2.js"></script>
+<script src="../data/hsk6-1800-3.js"></script>
+<script src="../data/hsk6-1800-4.js"></script>
+<script src="../data/hsk6-1800-5.js"></script>
+<script src="../data/meo-hsk1.js"></script>
+<script src="../data/meo-hsk2.js"></script>
+<script src="../data/meo-hsk3.js"></script>
+<script src="../data/meo-hsk4.js"></script>
+<script src="../data/meo-hsk5-1.js"></script>
+<script src="../data/meo-hsk5-2.js"></script>
+<script src="../data/meo-hsk6-1.js"></script>
+<script src="../data/meo-hsk6-2.js"></script>
+<script>
+/* =========================================================================
+   DỮ LIỆU BÀI TẬP HSK 6 (tự soạn theo 1800 từ mới của HSK 6, chuẩn 3.0)
+   Câu chỉ dùng chữ của từ HSK 1–6 (và tên riêng).
+   ========================================================================= */
+const B1 = {
+  a: [['尴尬','gāngà'],['挫折','cuòzhé'],['谦虚','qiānxū'],['灰心','huīxīn'],['焦虑','jiāolǜ'],
+      ['佩服','pèifú'],['弥补','míbǔ'],['渴望','kěwàng'],['淘汰','táotài'],['坚定','jiāndìng']],
+  b: ['Loại bỏ, đào thải','Khâm phục','Lúng túng, ngượng','Kiên định','Khiêm tốn','Bù đắp','Thất bại, trắc trở','Lo âu','Khát khao','Nản lòng'],
+  key: ['C','G','E','J','H','B','F','I','A','D']
+};
+const B2 = [
+  ['èryǎnghuàtàn','Khí CO₂','二氧化碳'],['diànfànguō','Nồi cơm điện','电饭锅'],['màikèfēng','Micro','麦克风'],['wéishēngsù','Vitamin','维生素'],
+  ['yǔróngfú','Áo lông vũ','羽绒服'],['shèxiàngtóu','Camera','摄像头'],['liúlǎnqì','Trình duyệt','浏览器'],['xìngjiàbǐ','Giá trị so với giá tiền','性价比'],
+  ['yǎnglǎoyuàn','Viện dưỡng lão','养老院'],['chéngqiān-shàngwàn','Hàng nghìn hàng vạn','成千上万'],['zhòngsuǒzhōuzhī','Ai cũng biết','众所周知'],['yìmú-yíyàng','Giống hệt nhau','一模一样']
+];
+const B3 = [
+  ['Chọn từ điền vào chỗ trống: ___在家等着，不如出去找找他。', ['与其','即便','除非','凡是'], 0],
+  ['Chọn từ điền vào chỗ trống: 他___能成功，是因为他从来不放弃。', ['之所以','所以','因此','既然'], 0],
+  ['Chọn từ điền vào chỗ trống: ___是学生，都可以免费参观。', ['凡是','即便','除非','与其'], 0],
+  ['Chọn từ điền vào chỗ trống: ___你亲自去，否则他不会同意的。', ['除非','即便','与其','只要'], 0],
+  ['Chọn từ điền vào chỗ trống: 出门多带件衣服，___感冒。', ['以免','以便','从而','进而'], 0],
+  ['Chọn từ điền vào chỗ trống: 听到这个好消息，她___笑了起来。', ['不禁','不料','不止','不时'], 0],
+  ['“贵的东西未必好” có nghĩa là:', ['Đồ đắt chưa chắc đã tốt.','Đồ đắt chắc chắn tốt.','Đồ đắt không bao giờ tốt.','Đồ tốt thì chắc chắn đắt.'], 0],
+  ['Chọn cặp từ điền vào chỗ trống: 周末我们___去爬山，___去看电影，你来选吧。', ['要么……要么……','虽然……但是……','因为……所以……','只有……才……'], 0],
+  ['Từ nào có nghĩa là “hoàn toàn không có”?', ['毫无','毫米','无疑','无所谓'], 0],
+  ['Từ nào trái nghĩa với 乐观 (lạc quan)?', ['悲观','客观','主观','美观'], 0]
+];
+const B4_BANK = ['与其','之所以','即便','除非','凡是','要么','以免','不禁','不料','未必','难免','至于','明明','总算','再三'];
+const B4 = [ // [trước, đáp án, sau]
+  ['','与其','花钱买新的，不如把旧的修一修。'],['我','之所以','选择这份工作，是因为它很有意思。'],['','即便','失败了，我也不后悔。'],
+  ['','除非','天气特别不好，否则比赛不会取消。'],['','凡是','参加活动的人，都能得到一份礼物。'],['你','要么','现在就走，要么明天再来。'],
+  ['请把重要的文件保存好，','以免','丢失。'],['看着女儿的照片，他','不禁','流下了眼泪。'],['我们本来想去海边，','不料','突然下起了大雨。'],
+  ['价格高的东西','未必','质量好。'],['刚开始工作，','难免','会出一些错。'],['我负责买票，','至于','住哪儿，你来安排吧。'],
+  ['他','明明','知道答案，却不告诉我。'],['等了两个小时，公交车','总算','来了。'],['老师','再三','提醒我们要注意安全。']
+];
+const B5 = [ // [câu sai, câu đúng, giải thích]
+  ['与其在家看电视，就出去走走。','与其在家看电视，不如出去走走。','与其 A，不如 B: thà B còn hơn A; vế sau phải có 不如.'],
+  ['他之所以迟到，所以路上堵车了。','他之所以迟到，是因为路上堵车了。','之所以……是因为……: nêu kết quả trước, nguyên nhân sau.'],
+  ['即便明天下雨，我们就去。','即便明天下雨，我们也去。','即便……也…… (cho dù … cũng …).'],
+  ['除非你去请他，他就会来。','除非你去请他，他才会来。','除非……才……; hoặc 除非……否则…… (trừ phi …, nếu không thì …).'],
+  ['凡是来过这里的人，也说这里很美。','凡是来过这里的人，都说这里很美。','凡是……都……: hễ là … thì đều ….'],
+  ['要么你去，或者我去。','要么你去，要么我去。','要么……要么……: dùng thành cặp.'],
+  ['多穿点儿衣服，以便感冒。','多穿点儿衣服，以免感冒。','以免: để tránh (điều xấu); 以便: để tiện (đạt điều mong muốn).'],
+  ['他毫无不怕困难。','他毫不怕困难。','毫不 + động từ / tính từ; 毫无 + danh từ (毫无经验, 毫无兴趣).'],
+  ['听到这个消息，大家不禁地笑了。','听到这个消息，大家不禁笑了起来。','不禁 là phó từ, đứng thẳng trước động từ, không thêm 地.'],
+  ['我们好不容易才到了，不料门还开着。','我们好不容易才到了，不料门已经关了。','不料 dẫn ra điều không ngờ, thường trái với mong đợi.'],
+  ['这件事明明是他做的，所以他不承认。','这件事明明是他做的，可是他不承认。','明明 đi với vế sau trái ngược (可是 / 却 / 还).'],
+  ['等了半天，他总算没来。','等了半天，他总算来了。','总算: cuối cùng cũng (điều mong đợi đã xảy ra), không dùng cho việc không xảy ra.']
+];
+const B6 = [ // [từ xáo trộn, đáp án, pinyin, ghi chú]
+  ['与其 / 不如 / 等他 / 我们 / 自己去','与其等他，不如我们自己去。','Yǔqí děng tā, bùrú wǒmen zìjǐ qù.'],
+  ['之所以 / 是因为 / 他 / 受欢迎 / 他很幽默','他之所以受欢迎，是因为他很幽默。','Tā zhīsuǒyǐ shòu huānyíng, shì yīnwèi tā hěn yōumò.'],
+  ['即便 / 也 / 再忙 / 他 / 每天读书','即便再忙，他也每天读书。','Jíbiàn zài máng, tā yě měitiān dú shū.'],
+  ['除非 / 否则 / 你 / 道歉 / 她不会原谅你','除非你道歉，否则她不会原谅你。','Chúfēi nǐ dàoqiàn, fǒuzé tā bú huì yuánliàng nǐ.'],
+  ['凡是 / 都 / 他做的菜 / 大家 / 喜欢吃','凡是他做的菜，大家都喜欢吃。','Fánshì tā zuò de cài, dàjiā dōu xǐhuan chī.'],
+  ['要么 / 要么 / 坐地铁 / 打车 / 我们','我们要么坐地铁，要么打车。','Wǒmen yàome zuò dìtiě, yàome dǎchē.'],
+  ['以免 / 请 / 关好窗户 / 下雨淋湿东西','请关好窗户，以免下雨淋湿东西。','Qǐng guānhǎo chuānghu, yǐmiǎn xià yǔ lín shī dōngxi.'],
+  ['不禁 / 她 / 想起了 / 小时候的事','她不禁想起了小时候的事。','Tā bùjīn xiǎngqǐ le xiǎoshíhou de shì.'],
+  ['未必 / 他说的 / 是真的','他说的未必是真的。','Tā shuō de wèibì shì zhēn de.'],
+  ['毫无 / 他 / 经验 / 对这份工作','他对这份工作毫无经验。','Tā duì zhè fèn gōngzuò háo wú jīngyàn.'],
+  ['难免 / 第一次 / 会紧张 / 上台','第一次上台难免会紧张。','Dì-yī cì shàngtái nánmiǎn huì jǐnzhāng.'],
+  ['明明 / 却 / 他 / 很累 / 说不累','他明明很累，却说不累。','Tā míngmíng hěn lèi, què shuō bú lèi.'],
+  ['总算 / 我们 / 找到了 / 那家店','我们总算找到了那家店。','Wǒmen zǒngsuàn zhǎodào le nà jiā diàn.'],
+  ['被 / 了 / 他的意见 / 公司 / 采纳','他的意见被公司采纳了。','Tā de yìjiàn bèi gōngsī cǎinà le.'],
+  ['以便 / 留下电话 / 请 / 我们联系您','请留下电话，以便我们联系您。','Qǐng liúxià diànhuà, yǐbiàn wǒmen liánxì nín.']
+];
+const B7 = [ // [tiếng Việt, đáp án, pinyin, ghi chú]
+  ['Thà tự mình làm còn hơn đi nhờ người khác.','与其求别人，不如自己做。','Yǔqí qiú biérén, bùrú zìjǐ zuò.'],
+  ['Sở dĩ tôi học tiếng Trung là vì tôi thích văn hóa Trung Quốc.','我之所以学汉语，是因为我喜欢中国文化。','Wǒ zhīsuǒyǐ xué Hànyǔ, shì yīnwèi wǒ xǐhuan Zhōngguó wénhuà.'],
+  ['Cho dù không ai ủng hộ, anh ấy cũng sẽ kiên trì.','即便没有人支持，他也会坚持下去。','Jíbiàn méiyǒu rén zhīchí, tā yě huì jiānchí xiàqù.'],
+  ['Trừ phi bạn đồng ý, nếu không tôi sẽ không đi.','除非你同意，否则我不会去。','Chúfēi nǐ tóngyì, fǒuzé wǒ bú huì qù.'],
+  ['Hễ là việc anh ấy đã hứa thì đều làm được.','凡是他答应的事，他都能做到。','Fánshì tā dāying de shì, tā dōu néng zuòdào.'],
+  ['Hoặc là bạn gọi điện cho anh ấy, hoặc là gửi tin nhắn.','要么你给他打电话，要么给他发信息。','Yàome nǐ gěi tā dǎ diànhuà, yàome gěi tā fā xìnxī.'],
+  ['Ghi lại số điện thoại của anh ấy, để khỏi quên.','把他的电话号码记下来，以免忘了。','Bǎ tā de diànhuà hàomǎ jì xiàlái, yǐmiǎn wàng le.'],
+  ['Nghe câu chuyện này, mọi người không kìm được rơi nước mắt.','听了这个故事，大家不禁流下了眼泪。','Tīng le zhège gùshi, dàjiā bùjīn liúxià le yǎnlèi.'],
+  ['Người thông minh chưa chắc đã thành công.','聪明的人未必能成功。','Cōngming de rén wèibì néng chénggōng.'],
+  ['Tôi hoàn toàn không có hứng thú với việc này.','我对这件事毫无兴趣。','Wǒ duì zhè jiàn shì háo wú xìngqù.'],
+  ['Rõ ràng anh ấy biết, nhưng lại nói là không biết.','他明明知道，却说不知道。','Tā míngmíng zhīdào, què shuō bù zhīdào.'],
+  ['Cuối cùng chúng tôi cũng tìm được nhà ga.','我们总算找到了火车站。','Wǒmen zǒngsuàn zhǎodào le huǒchēzhàn.']
+];
+const B8_TITLE = '我的第一次创业';
+const B8_TEXT = [
+  '大学毕业那年，我和两个同学决定一起创业，开一家卖手工面包的小店。之所以选择面包，是因为我们三个人都喜欢做甜品，而且当时附近还没有类似的店铺。我们把所有的积蓄都投了进去，还向银行申请了一笔贷款。',
+  '开业第一个月，生意好得出乎我们的意料，每天都有人排队。不料，到了第三个月，附近一下子开了好几家面包店，价格比我们便宜得多。我们的顾客越来越少，店里开始亏损。与其降低质量去打价格战，不如想办法做出自己的特色——我们这样决定。可是，新产品还没做出来，资金就已经用完了。半年以后，我们只得把店关了。',
+  '那段时间我非常灰心，甚至怀疑自己根本不适合做生意。后来，一位做了二十多年生意的长辈对我说：“失败未必是坏事，关键在于你能从中吸取什么教训。”现在回想起来，那次经历让我明白了市场调查的重要性，也让我学会了如何面对挫折。'
+];
+const B8_VI = 'Năm tốt nghiệp đại học, tôi và hai người bạn cùng lớp quyết định cùng nhau khởi nghiệp, mở một tiệm nhỏ bán bánh mì làm thủ công. Sở dĩ chọn bánh mì là vì cả ba chúng tôi đều thích làm đồ ngọt, hơn nữa lúc đó gần đó chưa có cửa hàng nào tương tự. Chúng tôi bỏ hết tiền tiết kiệm vào, còn vay ngân hàng một khoản. Tháng đầu mở cửa, việc buôn bán tốt ngoài sức tưởng tượng, ngày nào cũng có người xếp hàng. Không ngờ đến tháng thứ ba, gần đó bỗng mở liền mấy tiệm bánh mì, giá rẻ hơn chúng tôi nhiều. Khách của chúng tôi ngày càng ít, tiệm bắt đầu thua lỗ. Thà nghĩ cách làm ra nét riêng của mình còn hơn hạ chất lượng để đánh giá — chúng tôi quyết định như vậy. Nhưng sản phẩm mới chưa làm xong thì vốn đã cạn. Nửa năm sau, chúng tôi đành phải đóng cửa tiệm. Thời gian đó tôi rất nản lòng, thậm chí nghi ngờ bản thân căn bản không hợp làm kinh doanh. Sau này, một bậc tiền bối làm kinh doanh hơn hai mươi năm nói với tôi: "Thất bại chưa chắc đã là chuyện xấu, mấu chốt là con rút ra được bài học gì từ đó." Bây giờ nghĩ lại, trải nghiệm đó giúp tôi hiểu tầm quan trọng của việc khảo sát thị trường, cũng giúp tôi học được cách đối mặt với thất bại.';
+const B8 = [
+  ['“我”是什么时候开始创业的？','大学毕业那年。'],['他们开了一家什么店？','一家卖手工面包的小店。'],
+  ['他们之所以选择面包，是因为什么？','因为他们都喜欢做甜品，而且附近还没有类似的店铺。'],['开店的钱是从哪儿来的？','他们自己的积蓄和银行的贷款。'],
+  ['开业第一个月生意怎么样？','好得出乎意料，每天都有人排队。'],['第三个月发生了什么？','附近开了好几家面包店，价格便宜得多。'],
+  ['顾客变少以后，他们是怎么决定的？','不降低质量打价格战，而是想办法做出自己的特色。'],['小店最后怎么样了？','半年以后资金用完，他们只得把店关了。'],
+  ['那位长辈对“我”说了什么？','失败未必是坏事，关键在于能从中吸取什么教训。'],['这次经历让“我”明白了什么？','市场调查的重要性，也学会了如何面对挫折。']
+];
+const B9 = [
+  { zh: '人工智能与我们的生活', vi: 'Trí tuệ nhân tạo và cuộc sống của chúng ta', len: '160–200', min: 160, max: 200,
+    words: ['人工智能','日益','进而','与其','不如','以便','未必','总之','至关重要'],
+    mau: '如今，人工智能日益走进我们的生活。我们用手机就能翻译外语、查找资料，甚至让它帮我们写文章。有人担心人工智能会取代很多人的工作，进而引发失业问题。我认为，与其害怕它，不如学会利用它。人工智能可以帮我们完成那些重复、枯燥的工作，以便我们把时间用在更有创意的事情上。当然，它给出的答案未必都是正确的，我们仍然需要独立思考。总之，学会正确使用人工智能，对每个人来说都至关重要。',
+    dich: 'Ngày nay, trí tuệ nhân tạo ngày càng đi vào cuộc sống của chúng ta. Chỉ cần điện thoại là có thể dịch ngoại ngữ, tra tài liệu, thậm chí nhờ nó viết bài giúp. Có người lo trí tuệ nhân tạo sẽ thay thế công việc của rất nhiều người, rồi từ đó gây ra nạn thất nghiệp. Tôi cho rằng, thay vì sợ nó, chi bằng học cách tận dụng nó. Trí tuệ nhân tạo có thể giúp chúng ta làm xong những việc lặp đi lặp lại, nhàm chán, để chúng ta dành thời gian cho những việc sáng tạo hơn. Dĩ nhiên, câu trả lời nó đưa ra chưa chắc đều đúng, chúng ta vẫn cần suy nghĩ độc lập. Tóm lại, học cách dùng trí tuệ nhân tạo đúng đắn là điều hết sức quan trọng với mỗi người.' },
+  { zh: '一个我佩服的人', vi: 'Một người tôi khâm phục', len: '160–200', min: 160, max: 200,
+    words: ['佩服','之所以','是因为','即便','从未','谦虚','不禁','榜样','坚定'],
+    mau: '我最佩服的人是我的中学老师王老师。我之所以佩服她，是因为她对每个学生都充满耐心。即便学生犯了很大的错误，她也从未当着大家的面批评过谁，而是在课后单独找学生谈话。王老师知识丰富，却非常谦虚，常常说自己还有很多需要学习的地方。有一次她生病住院，还坚持在病床上给我们修改作文。每当想起这件事，我都不禁十分感动。她一直是我的榜样，让我更加坚定了当一名老师的理想。',
+    dich: 'Người tôi khâm phục nhất là cô Vương, giáo viên cấp hai của tôi. Sở dĩ tôi khâm phục cô là vì cô luôn kiên nhẫn với từng học sinh. Cho dù học sinh phạm lỗi lớn, cô cũng chưa bao giờ phê bình ai trước mặt mọi người, mà gặp riêng học sinh sau giờ học để nói chuyện. Cô Vương hiểu biết rộng nhưng rất khiêm tốn, thường nói bản thân còn nhiều điều cần học. Có lần cô ốm nằm viện, vẫn kiên trì sửa bài văn cho chúng tôi trên giường bệnh. Mỗi lần nhớ lại chuyện này, tôi đều không kìm được xúc động. Cô luôn là tấm gương của tôi, khiến tôi càng kiên định ước mơ trở thành giáo viên.' },
+  { zh: '保护环境，从我做起', vi: 'Bảo vệ môi trường, bắt đầu từ tôi', len: '160–200', min: 160, max: 200,
+    words: ['环境','日益','凡是','低碳','以免','节约','与其','不如','总之'],
+    mau: '随着经济的发展，环境问题日益严重，空气污染、水污染等问题影响着每个人的健康。保护环境不只是政府的责任，也是我们每个人的义务。在日常生活中，凡是能做到的小事，我们都应该认真去做。比如，出门尽量坐公共交通，选择低碳的生活方式；购物时自己带袋子，以免产生更多的垃圾；离开房间时随手关灯，节约每一度电。与其抱怨环境不好，不如从身边的小事做起。总之，只要每个人都出一份力，我们的家园就会越来越美。',
+    dich: 'Cùng với sự phát triển kinh tế, vấn đề môi trường ngày càng nghiêm trọng, ô nhiễm không khí, ô nhiễm nước ảnh hưởng đến sức khỏe của mỗi người. Bảo vệ môi trường không chỉ là trách nhiệm của chính phủ, mà còn là nghĩa vụ của mỗi chúng ta. Trong cuộc sống hằng ngày, hễ là việc nhỏ làm được thì chúng ta đều nên nghiêm túc làm. Ví dụ, ra ngoài cố gắng đi phương tiện công cộng, chọn lối sống ít carbon; đi mua sắm tự mang túi, để tránh tạo ra thêm rác; rời phòng thì tiện tay tắt đèn, tiết kiệm từng số điện. Thay vì than phiền môi trường không tốt, chi bằng bắt đầu từ những việc nhỏ quanh mình. Tóm lại, chỉ cần mỗi người góp một phần sức, mái nhà chung của chúng ta sẽ ngày càng đẹp hơn.' }
+];
+
+/* =========================================================================
+   CẤU HÌNH CẤP NÀY cho assets/hsk.js
+   ========================================================================= */
+const LEVEL = {
+  lsKey: 'hsk6-3.0-tu-moi',
+  bo: {
+    hsk6: { ten: 'HSK 6 · từ mới', sheet: HSK6_SHEET,
+      lede: `1800 từ mới của HSK 6 (bản 3.0, đề cương 2025), chia theo chữ cái đầu của pinyin; nghĩa tiếng Việt do trang này soạn. Dòng chữ nhỏ dưới nghĩa là nghĩa tiếng Anh. Từ một chữ có hai cách đọc (như 卷 juǎn / juàn) được tính là hai từ. Câu ví dụ lấy từ các bài trong phiếu.` },
+    on5: { ten: 'Ôn HSK 5', sheet: HSK5_SHEET,
+      lede: `Ôn lại 1600 từ HSK 5, chia ${HSK5_SHEET.length} nhóm. Kết quả gõ ở đây lưu riêng cho trang HSK 6.` },
+    on4: { ten: 'Ôn HSK 4', sheet: HSK4_SHEET,
+      lede: `Ôn lại 1000 từ HSK 4, chia ${HSK4_SHEET.length} nhóm. Kết quả gõ ở đây lưu riêng cho trang HSK 6.` },
+    on3: { ten: 'Ôn HSK 3', sheet: HSK3_SHEET,
+      lede: `Ôn lại 500 từ HSK 3, chia ${HSK3_SHEET.length} nhóm. Kết quả gõ ở đây lưu riêng cho trang HSK 6.` },
+    on2: { ten: 'Ôn HSK 2', sheet: HSK2_SHEET,
+      lede: `Ôn lại 200 từ HSK 2, chia ${HSK2_SHEET.length} nhóm. Kết quả gõ ở đây lưu riêng cho trang HSK 6.` },
+    on1: { ten: 'Ôn HSK 1', sheet: HSK1_SHEET,
+      lede: `Ôn lại 300 từ HSK 1, chia ${HSK1_SHEET.length} nhóm, lấy từ <a href="https://hsk.zira.vn/" target="_blank" rel="noopener">HSK Sheet</a>. Kết quả gõ ở đây lưu riêng cho trang HSK 6.` }
+  },
+  meo: MEO6,
+  meoTip: { ...MEO1, ...MEO2, ...MEO3, ...MEO4, ...MEO5, ...MEO6 },
+  meoNhom: HSK6_SHEET,
+  meoLede: 'chữ Hán mới của HSK 6 (có trong 1800 từ HSK 6 nhưng chưa gặp ở HSK 1–5). Mẹo của chữ đã học xem ở trang các cấp trước, hoặc rê chuột lên chữ Hán trong bảng từ',
+  facts() {
+    $('#f-vocab').textContent = demTu(BO_TU.hsk6.g);
+    $('#f-chu').textContent = Object.keys(MEO6).length;
+  }
+};
+</script>
 <script src="../data/lythuyet-hsk6.js"></script>
 <script src="../data/hanyu-pos.js"></script>
 <script src="../assets/hanyu-syntax.js"></script>
 <script src="../assets/lythuyet.js"></script>
-<script>
-document.getElementById('f-muc').textContent = LY_THUYET.groups.length;
-document.getElementById('f-cau').textContent = LY_THUYET.sents.length;
-</script>
+<script src="../assets/hsk.js"></script>
 </body>
 </html>
