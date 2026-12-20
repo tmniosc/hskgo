@@ -85,7 +85,8 @@ Object.entries(LEVEL.bo).forEach(([k, b]) => {
   const g = b.g || tuSheet(b.sheet);
   BO_TU[k] = { ...b, g, ten: `${b.ten} (${demTu(g)})` };
 });
-parts.push(`<section id="tu-moi" data-title="Từ mới" data-mode="xem"><h2><span class="no">词</span>Từ mới</h2>
+const partsLT = [];   // Từ mới, Mẹo nhớ chữ Hán: thuộc Phần 1 · Lý thuyết
+partsLT.push(`<section id="tu-moi" data-title="Từ mới" data-mode="xem"><h2><span class="no">词</span>Từ mới</h2>
   <p class="lede"><span id="v-lede"></span> <b>Xem từ vựng</b> để học. <b>Luyện gõ</b> để tự kiểm tra: đọc nghĩa rồi gõ chữ Hán, hoặc gõ pinyin nếu máy chưa có bộ gõ tiếng Trung. Kết quả được lưu trên máy này, dùng chung cho cả hai bộ từ.</p>
   <div class="vbar no-print">
     <div class="seg"><button class="btn active" type="button" data-mode="xem">Xem từ vựng</button><button class="btn" type="button" data-mode="go">Luyện gõ</button></div>
@@ -106,7 +107,7 @@ parts.push(`<section id="tu-moi" data-title="Từ mới" data-mode="xem"><h2><sp
   <div id="vocab"></div></section>`);
 
 // Mẹo nhớ chữ Hán (data/meo-chu-han.js)
-parts.push(`<section id="meo" data-title="Mẹo nhớ chữ Hán"><h2><span class="no">字</span>Mẹo nhớ chữ Hán</h2>
+partsLT.push(`<section id="meo" data-title="Mẹo nhớ chữ Hán"><h2><span class="no">字</span>Mẹo nhớ chữ Hán</h2>
   <p class="lede">${Object.keys(LEVEL.meo).length} ${LEVEL.meoLede}, xếp theo nhóm từ, chữ nào gặp trước đứng trước. Mỗi chữ có âm Hán Việt, các phần ghép thành chữ và một câu chuyện ngắn để nhớ. Câu chuyện là mẹo để nhớ, không phải lúc nào cũng là nguồn gốc thật của chữ. Bấm <b>Nhớ rồi</b> để đánh dấu, kết quả được lưu trên máy này.</p>
   <div class="vbar no-print">
     <input id="m-search" type="search" placeholder="Tìm chữ Hán, pinyin, âm Hán Việt hoặc nghĩa (gõ không dấu cũng được)…">
@@ -118,6 +119,7 @@ parts.push(`<section id="meo" data-title="Mẹo nhớ chữ Hán"><h2><span clas
   <div id="meo-list"></div></section>`);
 
 $('#content').innerHTML = parts.join('');
+{ const lt = $('#ly-thuyet'); if (lt) lt.insertAdjacentHTML('afterend', partsLT.join('')); else $('#content').insertAdjacentHTML('afterbegin', partsLT.join('')); }
 
 /* =========================================================================
    BẢNG TỪ MỚI: Xem / Luyện gõ (ý tưởng từ hsk.zira.vn, làm lại cho phiếu này)
@@ -462,8 +464,6 @@ $('#b-show').onclick = () => { document.querySelectorAll('main .blank').forEach(
   document.querySelectorAll('.mcq .opt.key').forEach(o => o.classList.add('right')); markBank(); updateMeter(); };
 $('#b-hide').onclick = () => { document.querySelectorAll('main .blank').forEach(b => b.classList.remove('on'));
   document.querySelectorAll('.mcq .opt').forEach(o => o.classList.remove('right', 'wrong')); markBank(); updateMeter(); };
-$('#b-print').onclick = () => { document.body.classList.remove('print-key'); window.print(); };
-$('#b-printkey').onclick = () => { document.body.classList.add('print-key'); window.print(); document.body.classList.remove('print-key'); };
 
 /* ---- mục lục hai cấp (Lý thuyết · Luyện tập) + đánh dấu mục đang đọc ---- */
 const secs = [...document.querySelectorAll('main section[id]')];
@@ -472,7 +472,8 @@ const tocItem = s => {
   const no = /^b\d/.test(s.id) ? `Bài ${s.id.slice(1)}. ` : '';
   return `<li><a href="#${s.id}">${no}${esc(s.dataset.title)}${/^b\d/.test(s.id) ? `<small>${n}</small>` : ''}</a></li>`;
 };
-const secLT = secs.filter(s => s.id === 'lt' || s.id.startsWith('lt-')), secLuyen = secs.filter(s => !secLT.includes(s));
+const moc = $('#luyen-tap');
+const secLT = secs.filter(s => moc && (s.compareDocumentPosition(moc) & Node.DOCUMENT_POSITION_FOLLOWING)), secLuyen = secs.filter(s => !secLT.includes(s));
 $('#toc').innerHTML =
   (secLT.length ? `<a class="toc-h" href="#lt">Lý thuyết</a><ol>${secLT.map(tocItem).join('')}</ol>` : '') +
   `<a class="toc-h" href="#luyen-tap">Luyện tập</a><ol>${secLuyen.map(tocItem).join('')}</ol>`;

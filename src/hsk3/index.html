@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luyện tập HSK 3 · 3.0</title>
+<title>Học HSK 3 · 3.0</title>
 <link rel="stylesheet" href="../assets/hsk.css">
 </head>
 <body>
 
 <header class="top">
   <div class="top-inner">
-    <h1>Luyện tập HSK 3 · 3.0 <span class="zh">汉语水平考试</span></h1>
-    <p class="summary">Phần lý thuyết của HSK 3: các điểm ngữ pháp và động từ theo nhóm nghĩa, mỗi câu tách sẵn từng từ, pinyin trên từng chữ và nhãn chức vụ dưới mỗi từ.
-      Phần luyện tập (9 bài, bảng từ mới, mẹo nhớ chữ Hán) của cấp này sắp có.</p>
+    <h1>Học HSK 3 · 3.0 <span class="zh">汉语水平考试</span></h1>
+    <p class="summary">HSK 3 thêm 500 từ mới so với HSK 1–2 (tổng 1000 từ). Phần lý thuyết ở trên: ngữ pháp và động từ học theo câu, bảng 500 từ mới, bảng ôn HSK 1–2 và mẹo nhớ 284 chữ Hán mới.
+      Phần luyện tập ở dưới: 9 bài (nối từ, điền chữ Hán, trắc nghiệm, điền từ, sửa lỗi, sắp xếp câu, dịch, đọc hiểu, viết đoạn văn). <strong>Bấm vào ô trống</strong> để xem đáp án, bấm lần nữa để ẩn.</p>
     <div class="facts">
-      <span class="fact done"><b>Trạng thái</b> lý thuyết</span>
-      <span class="fact"><b>Mục</b> <span id="f-muc">–</span></span>
-      <span class="fact"><b>Câu</b> <span id="f-cau">–</span></span>
-      <span class="fact"><b>Luyện tập</b> sắp có</span>
+      <span class="fact done"><b>Trạng thái</b> lý thuyết · luyện tập</span>
+      <span class="fact"><b>Bài</b> 9</span>
+      <span class="fact"><b>Câu</b> <span id="f-count">–</span></span>
+      <span class="fact"><b>Từ mới</b> <span id="f-vocab">–</span></span>
+      <span class="fact"><b>Chữ mới</b> <span id="f-chu">–</span></span>
       <span class="fact"><b>Cập nhật</b> 2026-12-20</span>
     </div>
   </div>
@@ -32,26 +33,171 @@
   <div class="card-head">Phần 1 · Lý thuyết</div>
   <div id="ly-thuyet"></div>
   <div class="card-head part-head" id="luyen-tap">Phần 2 · Luyện tập</div>
-  <div class="callout"><p>Bài luyện tập, bảng từ mới và mẹo nhớ chữ Hán của HSK 3 sắp có.</p></div>
+  <div class="callout">
+    <p>Mỗi ô <span class="blank" role="button" tabindex="0" data-demo="1"><span class="q"></span><span class="a"><span class="zh">越来越</span> <span class="py">yuè lái yuè</span></span></span> là một chỗ trống. Tự làm trong đầu hoặc ra giấy trước, rồi <strong>bấm vào ô</strong> để xem đáp án. Có thể dùng phím <b>Tab</b> để chuyển ô và <b>Enter</b> để mở.</p>
+    <p>Bài 3 có thể bấm thẳng vào phương án A/B/C/D để thử. Bài 9 có ô viết và bộ đếm số chữ Hán. Nút <span class="say" aria-hidden="true">NGHE</span> đọc to câu tiếng Trung, nếu máy có giọng đọc tiếng Trung.</p>
+  </div>
+  <div class="callout warn">
+    <div class="label">Ngữ pháp trọng tâm của HSK 3</div>
+    <p>Câu chữ <span class="zh">把</span> · câu bị động <span class="zh">被</span> · <span class="zh">越来越 / 越…越…</span> · <span class="zh">除了…以外</span> · <span class="zh">一…就…</span> · <span class="zh">先…然后…</span> · <span class="zh">为了</span> · <span class="zh">又…又…</span> · <span class="zh">只要…就…</span> · <span class="zh">不但…而且…</span> · <span class="zh">如果…就…</span> · <span class="zh">才 / 就</span> · <span class="zh">跟…一样</span> · <span class="zh">对…感兴趣</span> · bổ ngữ kết quả <span class="zh">做完、听懂</span> · bổ ngữ khả năng <span class="zh">听得懂 / 听不懂</span></p>
+  </div>
+  <div id="content"></div>
   <a class="next-level no-print" href="../hsk4/"><small>Học xong HSK 3?</small>Lên HSK 4 →</a>
-  <footer><a class="home" href="../">HSK GO</a> · HSK 3 · 3.0 — lý thuyết · 2026-12-20</footer>
+  <a class="next-level prev-level no-print" href="../hsk2/"><small>Ôn lại</small>← HSK 2 · 200 từ</a>
+  <footer><a class="home" href="../">HSK GO</a> · HSK 3 · 3.0 — lý thuyết và luyện tập · 2026-12-20</footer>
 </main>
 <aside class="side right">
-  <div class="label">Cấp</div>
+  <div class="label">Công cụ</div>
   <div class="tools">
-    <a class="btn" href="../hsk2/">← HSK 2</a>
-    <a class="btn" href="../hsk4/">HSK 4 →</a>
+    <button class="btn" id="b-show">Hiện tất cả đáp án</button>
+    <button class="btn" id="b-hide">Ẩn tất cả đáp án</button>
   </div>
+  <div class="meter"><span id="m-text">Đã mở 0 đáp án</span><div class="bar"><i id="m-bar"></i></div></div>
 </aside>
 </div>
 
+<script src="../data/hsk1-300.js"></script>
+<script src="../data/hsk2-200.js"></script>
+<script src="../data/hsk3-500.js"></script>
+<script src="../data/meo-hsk1.js"></script>
+<script src="../data/meo-hsk2.js"></script>
+<script src="../data/meo-hsk3.js"></script>
+<script>
+/* =========================================================================
+   DỮ LIỆU BÀI TẬP HSK 3 (tự soạn theo 500 từ mới của HSK 3, chuẩn 3.0)
+   Câu chỉ dùng từ HSK 1–3 (và tên riêng).
+   ========================================================================= */
+const B1 = {
+  a: [['习惯','xíguàn'],['环境','huánjìng'],['健康','jiànkāng'],['机会','jīhuì'],['解决','jiějué'],
+      ['坚持','jiānchí'],['简单','jiǎndān'],['着急','zháojí'],['邻居','línjū'],['选择','xuǎnzé']],
+  b: ['Cơ hội','Hàng xóm','Thói quen','Giải quyết','Sức khỏe','Lựa chọn','Môi trường','Kiên trì','Sốt ruột','Đơn giản'],
+  key: ['C','G','E','A','D','H','J','I','B','F']
+};
+const B2 = [
+  ['bīngxiāng','Tủ lạnh','冰箱'],['zìxíngchē','Xe đạp','自行车'],['yǔmáoqiú','Cầu lông','羽毛球'],['dàxióngmāo','Gấu trúc','大熊猫'],
+  ['túshūguǎn','Thư viện','图书馆'],['kuàizi','Đũa','筷子'],['hùzhào','Hộ chiếu','护照'],['chènshān','Áo sơ mi','衬衫'],
+  ['dàngāo','Bánh ngọt','蛋糕'],['yínháng','Ngân hàng','银行'],['diàntī','Thang máy','电梯'],['xīguā','Dưa hấu','西瓜']
+];
+const B3 = [
+  ['“Mùa thu” trong tiếng Trung là gì?', ['春天','夏天','秋天','冬天'], 2],
+  ['Câu nào đúng với câu chữ 把?', ['我把作业做完了。','我把做完了作业。','我做把作业完了。','把我作业做完了。'], 0],
+  ['Chọn từ điền vào chỗ trống: 我的自行车___弟弟骑走了。', ['把','被','比','跟'], 1],
+  ['Từ nào trái nghĩa với 干净 (sạch sẽ)?', ['安静','脏','简单','清楚'], 1],
+  ['“Càng ngày càng lạnh” là:', ['越来越冷','又冷又热','一边冷一边热','比较冷'], 0],
+  ['Chọn từ điền vào chỗ trống: ___明天下雨，我们就不去公园了。', ['因为','如果','虽然','但是'], 1],
+  ['“Ngoài toán ra, tôi còn thích lịch sử” là câu nào?', ['除了数学以外，我还喜欢历史。','数学除了以外，我还喜欢历史。','除了以外数学，我还喜欢历史。','我除了还喜欢数学以外历史。'], 0],
+  ['Lượng từ dùng cho ô tô (汽车) là:', ['张','辆','双','封'], 1],
+  ['“Tôi nghe không hiểu” là câu nào?', ['我听不懂。','我不听懂。','我听懂不。','我听得不懂。'], 0],
+  ['Từ nào có nghĩa là “rốt cuộc, cuối cùng thì (sau bao lâu chờ đợi)”?', ['终于','然后','后来','以后'], 0]
+];
+const B4_BANK = ['把','被','才','就','又','更','越','先','除了','如果','为了','关于','一边','只要','而且'];
+const B4 = [ // [trước, đáp án, sau]
+  ['我','把','作业做完了。'],['我的手机','被','妹妹拿走了。'],['他昨天晚上十一点','才','回家。'],
+  ['我早上六点','就','起床了。'],['今天','又','下雨了。'],['这件衬衫比那件','更','好看。'],
+  ['天气','越','来越冷了。'],['我们','先','吃饭，然后去看电影。'],['','除了','数学以外，我还喜欢历史。'],
+  ['','如果','明天不下雨，我们就去爬山。'],['','为了','提高汉语水平，他每天练习说汉语。'],['这是一本','关于','中国历史的书。'],
+  ['他喜欢','一边','听音乐，一边做作业。'],['','只要','你努力，就一定能学好。'],['这个房间不但很干净，','而且','很安静。']
+];
+const B5 = [ // [câu sai, câu đúng, giải thích]
+  ['我把作业做。','我把作业做完了。','Câu chữ 把: sau động từ phải có thêm thành phần khác (bổ ngữ 完, 了…), không để động từ đứng trơ.'],
+  ['我的自行车被弟弟骑。','我的自行车被弟弟骑走了。','Câu bị động 被 cũng cần kết quả hoặc 了 sau động từ.'],
+  ['天气越来越很冷。','天气越来越冷。','Sau 越来越 không dùng 很.'],
+  ['我听得不懂他的话。','我听不懂他的话。','Bổ ngữ khả năng phủ định: động từ + 不 + bổ ngữ (听不懂), không dùng 得不.'],
+  ['除了他，我们都去过北京以外。','除了他以外，我们都去过北京。','以外 đứng ngay sau phần được nói tới: 除了……以外，…….'],
+  ['如果明天下雨，我们才不去。','如果明天下雨，我们就不去。','如果……就……: vế sau dùng 就.'],
+  ['他十点就起床，太晚了。','他十点才起床，太晚了。','才: việc xảy ra muộn hơn mong đợi; 就: sớm hơn mong đợi.'],
+  ['我比他比较高。','我比他高。','Câu so sánh với 比 không dùng 比较 hay 很 trước tính từ.'],
+  ['为了身体健康，所以他每天锻炼。','为了身体健康，他每天锻炼。','为了 chỉ mục đích, không đi với 所以.'],
+  ['我对中国文化很兴趣。','我对中国文化很感兴趣。','对……感兴趣: phải có động từ 感.'],
+  ['我们一边吃饭，一边说话着。','我们一边吃饭，一边说话。','一边……一边……: không thêm 着 ở cuối.'],
+  ['我跟他一样很高。','我跟他一样高。','跟……一样 + tính từ: không thêm 很.']
+];
+const B6 = [ // [từ xáo trộn, đáp án, pinyin, ghi chú]
+  ['把 / 我 / 关上了 / 门','我把门关上了。','Wǒ bǎ mén guānshang le.'],
+  ['被 / 我的伞 / 了 / 拿走 / 朋友','我的伞被朋友拿走了。','Wǒ de sǎn bèi péngyou názǒu le.'],
+  ['越来越 / 汉语 / 好 / 他的 / 了','他的汉语越来越好了。','Tā de Hànyǔ yuè lái yuè hǎo le.'],
+  ['一 / 就 / 下课 / 他 / 回家','他一下课就回家。','Tā yí xià kè jiù huí jiā.'],
+  ['先 / 然后 / 洗手 / 吃饭','先洗手，然后吃饭。','Xiān xǐ shǒu, ránhòu chī fàn.'],
+  ['为了 / 我 / 学习汉语 / 去中国 / 留学','为了学习汉语，我去中国留学。','Wèile xuéxí Hànyǔ, wǒ qù Zhōngguó liúxué.'],
+  ['又 / 又 / 这个 / 便宜 / 好吃 / 西瓜','这个西瓜又便宜又好吃。','Zhège xīguā yòu piányi yòu hǎochī.'],
+  ['听得懂 / 你 / 吗 / 老师的话','你听得懂老师的话吗？','Nǐ tīng de dǒng lǎoshī de huà ma?'],
+  ['对 / 感兴趣 / 我 / 中国历史 / 很','我对中国历史很感兴趣。','Wǒ duì Zhōngguó lìshǐ hěn gǎn xìngqù.'],
+  ['一样 / 跟 / 我 / 他 / 高','我跟他一样高。','Wǒ gēn tā yíyàng gāo.','Cũng đúng: 他跟我一样高。'],
+  ['只要 / 就 / 努力 / 你 / 能 / 提高','只要你努力，就能提高。','Zhǐyào nǐ nǔlì, jiù néng tígāo.'],
+  ['不但 / 而且 / 聪明 / 很 / 她 / 很努力','她不但很聪明，而且很努力。','Tā búdàn hěn cōngmíng, érqiě hěn nǔlì.'],
+  ['一边 / 一边 / 听音乐 / 他 / 做作业','他一边听音乐，一边做作业。','Tā yìbiān tīng yīnyuè, yìbiān zuò zuòyè.'],
+  ['终于 / 我们 / 找到 / 了 / 他的家','我们终于找到了他的家。','Wǒmen zhōngyú zhǎodào le tā de jiā.'],
+  ['除了 / 以外 / 数学 / 别的课 / 我都喜欢','除了数学以外，别的课我都喜欢。','Chúle shùxué yǐwài, biéde kè wǒ dōu xǐhuan.']
+];
+const B7 = [ // [tiếng Việt, đáp án, pinyin, ghi chú]
+  ['Tôi đã làm xong bài tập rồi.','我把作业做完了。','Wǒ bǎ zuòyè zuòwán le.','Cũng đúng: 我做完作业了。'],
+  ['Xe đạp của tôi bị em trai đi mất rồi.','我的自行车被弟弟骑走了。','Wǒ de zìxíngchē bèi dìdi qízǒu le.'],
+  ['Trời càng ngày càng nóng.','天气越来越热了。','Tiānqì yuè lái yuè rè le.'],
+  ['Ngoài toán ra, tôi còn thích lịch sử.','除了数学以外，我还喜欢历史。','Chúle shùxué yǐwài, wǒ hái xǐhuan lìshǐ.'],
+  ['Hễ tan học là cậu ấy về nhà ngay.','他一下课就回家。','Tā yí xià kè jiù huí jiā.'],
+  ['Nếu ngày mai trời không mưa, chúng ta sẽ đi leo núi.','如果明天不下雨，我们就去爬山。','Rúguǒ míngtiān bú xià yǔ, wǒmen jiù qù pá shān.'],
+  ['Để nâng cao trình độ tiếng Trung, ngày nào tôi cũng luyện nói.','为了提高汉语水平，我每天练习说汉语。','Wèile tígāo Hànyǔ shuǐpíng, wǒ měitiān liànxí shuō Hànyǔ.'],
+  ['Tôi rất có hứng thú với văn hóa Trung Quốc.','我对中国文化很感兴趣。','Wǒ duì Zhōngguó wénhuà hěn gǎn xìngqù.'],
+  ['Quả dưa hấu này vừa to vừa ngọt.','这个西瓜又大又甜。','Zhège xīguā yòu dà yòu tián.'],
+  ['Cậu ấy nói nhanh quá, tôi nghe không hiểu.','他说得太快了，我听不懂。','Tā shuō de tài kuài le, wǒ tīng bu dǒng.'],
+  ['Mười giờ anh ấy mới đến.','他十点才来。','Tā shí diǎn cái lái.'],
+  ['Chỉ cần bạn cố gắng, nhất định sẽ học tốt.','只要你努力，就一定能学好。','Zhǐyào nǐ nǔlì, jiù yídìng néng xuéhǎo.']
+];
+const B8_TITLE = '我的邻居';
+const B8_TEXT = [
+  '上个月我们搬家了。新家在一个小区里，附近有超市、银行和公园，非常方便。我们住在八层，每天坐电梯上下楼。',
+  '我的邻居是一对老夫妻，他们对人很热情。阿姨很喜欢养花，她家的花园里有很多花，春天的时候，花都开了，特别漂亮。叔叔以前是中学老师，现在已经不工作了。他每天早上都去公园锻炼身体，所以身体很健康。',
+  '上个星期我感冒了，阿姨知道以后，马上给我送来了热茶和药。我觉得有这样的邻居，我真的很开心。'
+];
+const B8_VI = 'Tháng trước nhà chúng tôi chuyển nhà. Nhà mới ở trong một khu dân cư, gần đó có siêu thị, ngân hàng và công viên, rất tiện lợi. Chúng tôi ở tầng tám, ngày nào cũng đi thang máy lên xuống. Hàng xóm của tôi là một cặp vợ chồng già, họ rất nhiệt tình với mọi người. Cô rất thích trồng hoa, khu vườn nhà cô có rất nhiều hoa, mùa xuân hoa nở hết, đẹp vô cùng. Chú trước đây là giáo viên trung học, bây giờ đã nghỉ làm. Sáng nào chú cũng ra công viên rèn luyện thân thể, nên sức khỏe rất tốt. Tuần trước tôi bị cảm, cô biết chuyện liền mang trà nóng và thuốc sang cho tôi. Tôi thấy có người hàng xóm như vậy, tôi thật sự rất vui.';
+const B8 = [
+  ['他们是什么时候搬家的？','他们是上个月搬家的。'],['新家附近有什么？','附近有超市、银行和公园。'],['他们住在几层？','他们住在八层。'],
+  ['他们每天怎么上下楼？','他们每天坐电梯上下楼。'],['邻居是什么人？','邻居是一对老夫妻。'],['阿姨喜欢做什么？','阿姨很喜欢养花。'],
+  ['春天的时候花园里怎么样？','春天的时候，花都开了，特别漂亮。'],['叔叔以前做什么工作？','叔叔以前是中学老师。'],
+  ['叔叔的身体为什么很健康？','因为他每天早上都去公园锻炼身体。'],['“我”感冒的时候，阿姨做了什么？','阿姨马上给“我”送来了热茶和药。']
+];
+const B9 = [
+  { zh: '我的周末', vi: 'Cuối tuần của tôi', len: '90–120', min: 90, max: 120,
+    words: ['周末','先','然后','一边','除了','以外','打扫','锻炼','越来越'],
+    mau: '我的周末一般过得很开心。星期六早上，我先打扫房间，然后去公园锻炼身体。中午我常常和朋友一起吃饭，一边吃一边聊天儿。下午我去图书馆看书，除了看书以外，我有时候也去看电影。星期天我在家休息，做作业。我觉得我的周末越来越有意思了。',
+    dich: 'Cuối tuần của tôi thường trôi qua rất vui. Sáng thứ bảy, tôi dọn dẹp phòng trước, sau đó ra công viên rèn luyện thân thể. Buổi trưa tôi thường ăn cơm cùng bạn bè, vừa ăn vừa trò chuyện. Buổi chiều tôi đến thư viện đọc sách, ngoài đọc sách ra, thỉnh thoảng tôi cũng đi xem phim. Chủ nhật tôi ở nhà nghỉ ngơi, làm bài tập. Tôi thấy cuối tuần của mình càng ngày càng thú vị.' },
+  { zh: '一次难忘的旅游', vi: 'Một chuyến du lịch khó quên', len: '100–130', min: 100, max: 130,
+    words: ['旅游','出发','突然','着急','被','终于','有名','照片'],
+    mau: '去年夏天，我和家人一起去北京旅游。出发那天，我们早上五点就起床了。到了机场，妈妈突然发现护照不见了，大家都很着急。后来我们发现护照被弟弟放在他的书包里了。我们终于上了飞机。在北京，我们去了很多有名的地方，拍了很多照片。这次旅游我一定不会忘记。',
+    dich: 'Mùa hè năm ngoái, tôi cùng gia đình đi du lịch Bắc Kinh. Hôm xuất phát, năm giờ sáng chúng tôi đã dậy. Đến sân bay, mẹ đột nhiên phát hiện hộ chiếu không thấy đâu, cả nhà đều rất sốt ruột. Sau đó chúng tôi phát hiện hộ chiếu bị em trai bỏ vào cặp sách của nó. Cuối cùng chúng tôi cũng lên được máy bay. Ở Bắc Kinh, chúng tôi đã đi nhiều nơi nổi tiếng, chụp rất nhiều ảnh. Chuyến du lịch này tôi nhất định sẽ không quên.' },
+  { zh: '我的好习惯', vi: 'Thói quen tốt của tôi', len: '90–120', min: 90, max: 120,
+    words: ['习惯','为了','健康','坚持','后来','发现','只要','就'],
+    mau: '我有一个好习惯：每天早上跑步。为了身体健康，我已经坚持了两年。刚开始的时候，我觉得很累，常常不想起床。后来我发现，跑步以后我觉得很舒服，学习也更认真了。现在下雨的时候，我也在家锻炼。我觉得，只要坚持，就一定能有好的习惯。',
+    dich: 'Tôi có một thói quen tốt: sáng nào cũng chạy bộ. Vì sức khỏe, tôi đã kiên trì được hai năm. Lúc mới bắt đầu, tôi thấy rất mệt, thường không muốn dậy. Về sau tôi phát hiện, chạy bộ xong tôi thấy rất dễ chịu, học hành cũng chăm chỉ hơn. Bây giờ khi trời mưa, tôi cũng tập ở nhà. Tôi nghĩ, chỉ cần kiên trì thì nhất định sẽ có được thói quen tốt.' }
+];
+
+/* =========================================================================
+   CẤU HÌNH CẤP NÀY cho assets/hsk.js
+   ========================================================================= */
+const LEVEL = {
+  lsKey: 'hsk3-3.0-tu-moi',
+  bo: {
+    hsk3: { ten: 'HSK 3 · từ mới', sheet: HSK3_SHEET,
+      lede: `500 từ mới của HSK 3 (bản 3.0, đề cương 2025), chia ${HSK3_SHEET.length} nhóm; nhóm và nghĩa tiếng Việt do trang này soạn. Dòng chữ nhỏ dưới nghĩa là nghĩa tiếng Anh. Câu ví dụ lấy từ các bài trong phiếu.` },
+    on2: { ten: 'Ôn HSK 2', sheet: HSK2_SHEET,
+      lede: `Ôn lại 200 từ HSK 2, chia ${HSK2_SHEET.length} nhóm. Kết quả gõ ở đây lưu riêng cho trang HSK 3.` },
+    on1: { ten: 'Ôn HSK 1', sheet: HSK1_SHEET,
+      lede: `Ôn lại 300 từ HSK 1, chia ${HSK1_SHEET.length} nhóm, lấy từ <a href="https://hsk.zira.vn/" target="_blank" rel="noopener">HSK Sheet</a>. Kết quả gõ ở đây lưu riêng cho trang HSK 3.` }
+  },
+  meo: MEO3,
+  meoTip: { ...MEO1, ...MEO2, ...MEO3 },
+  meoNhom: HSK3_SHEET,
+  meoLede: 'chữ Hán mới của HSK 3 (có trong 500 từ HSK 3 nhưng chưa gặp ở HSK 1–2). Mẹo của chữ đã học xem ở trang HSK 1, HSK 2, hoặc rê chuột lên chữ Hán trong bảng từ',
+  facts() {
+    $('#f-vocab').textContent = demTu(BO_TU.hsk3.g);
+    $('#f-chu').textContent = Object.keys(MEO3).length;
+  }
+};
+</script>
 <script src="../data/lythuyet-hsk3.js"></script>
 <script src="../data/hanyu-pos.js"></script>
 <script src="../assets/hanyu-syntax.js"></script>
 <script src="../assets/lythuyet.js"></script>
-<script>
-document.getElementById('f-muc').textContent = LY_THUYET.groups.length;
-document.getElementById('f-cau').textContent = LY_THUYET.sents.length;
-</script>
+<script src="../assets/hsk.js"></script>
 </body>
 </html>
