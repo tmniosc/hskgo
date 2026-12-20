@@ -10,7 +10,6 @@
 
 <header class="top">
   <div class="top-inner">
-    <nav class="levels" aria-label="Cấp HSK"><b>Cấp</b><a href="../">Tất cả</a><a href="../hsk1/">HSK 1</a><a class="on" href="./" aria-current="page">HSK 2</a><span>HSK 3 · sắp có</span></nav>
     <h1>Luyện tập HSK 2 · 3.0 <span class="zh">汉语水平考试</span></h1>
     <p class="summary">9 bài luyện tập từ vựng và ngữ pháp HSK 2: nối từ, điền chữ Hán, trắc nghiệm, điền từ, sửa lỗi, sắp xếp câu, dịch, đọc hiểu và viết đoạn văn.
       HSK 2 thêm 200 từ mới so với HSK 1 (tổng 500 từ); bài tập dùng từ của cả hai cấp.
@@ -33,7 +32,9 @@
 </aside>
 
 <main id="main">
-  <div class="card-head">Cách dùng</div>
+  <div class="card-head">Phần 1 · Lý thuyết</div>
+  <div id="ly-thuyet"></div>
+  <div class="card-head part-head">Phần 2 · Luyện tập</div>
   <div class="callout">
     <p>Mỗi ô <span class="blank" role="button" tabindex="0" data-demo="1"><span class="q"></span><span class="a"><span class="zh">已经</span> <span class="py">yǐjīng</span></span></span> là một chỗ trống. Tự làm trong đầu hoặc ra giấy trước, rồi <strong>bấm vào ô</strong> để xem đáp án. Có thể dùng phím <b>Tab</b> để chuyển ô và <b>Enter</b> để mở.</p>
     <p>Bài 3 có thể bấm thẳng vào phương án A/B/C/D để thử. Bài 9 có ô viết và bộ đếm số chữ Hán. Nút <span class="say" aria-hidden="true">NGHE</span> đọc to câu tiếng Trung, nếu máy có giọng đọc tiếng Trung.</p>
@@ -43,8 +44,9 @@
     <p>So sánh <span class="zh">A 比 B + tính từ</span> · khoảng cách <span class="zh">A 离 B 远/近</span> · bổ ngữ trạng thái <span class="zh">động từ + 得 + 很好</span> · trạng ngữ <span class="zh">慢慢地走</span> · từng làm <span class="zh">去过</span> · đang ở trạng thái <span class="zh">开着</span> · sắp <span class="zh">快要……了</span> · đã <span class="zh">已经……了</span> · câu hỏi lựa chọn <span class="zh">还是</span> · cặp liên từ <span class="zh">因为……所以……</span>, <span class="zh">虽然……但是……</span> · bổ ngữ xu hướng <span class="zh">进来、出去、上来…</span></p>
   </div>
   <div id="content"></div>
+  <a class="next-level no-print" href="../hsk3/"><small>Học xong HSK 2?</small>Lên HSK 3 →</a>
   <a class="next-level prev-level no-print" href="../hsk1/"><small>Ôn lại</small>← HSK 1 · 300 từ</a>
-  <footer>HSK 2 · 3.0 — phiếu luyện tập tương tác · 2026-12-20</footer>
+  <footer><a class="home" href="../">← Tất cả các cấp</a> · HSK 2 · 3.0 — phiếu luyện tập tương tác · 2026-12-20</footer>
 </main>
 <aside class="side right">
   <div class="label">Công cụ</div>
@@ -191,6 +193,10 @@ const LEVEL = {
   }
 };
 </script>
+<script src="../data/lythuyet-hsk2.js"></script>
+<script src="../data/hanyu-pos.js"></script>
+<script src="../assets/hanyu-syntax.js"></script>
+<script src="../assets/lythuyet.js"></script>
 <script src="../assets/hsk.js"></script>
 </body>
 </html>

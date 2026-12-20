@@ -1,30 +1,49 @@
 # hskgo · Luyện tập HSK theo cấp
 
 Trang luyện tập HSK (bản 3.0), mỗi cấp một trang riêng. Học xong cấp n rồi lên cấp n+1.
+Mỗi trang có hai phần: **lý thuyết** ở trên, **luyện tập** ở dưới.
 
-| Đường dẫn | Nội dung |
-|---|---|
-| `/` | Danh sách các cấp |
-| `/hsk1/` | HSK 1: 9 bài luyện tập, 300 từ (theo HSK Sheet, hsk.zira.vn), luyện gõ, mẹo nhớ 248 chữ Hán |
-| `/hsk2/` | HSK 2: 9 bài luyện tập, 200 từ mới (đề cương 2025) + bảng ôn HSK 1, luyện gõ, mẹo nhớ 123 chữ mới |
+| Đường dẫn | Lý thuyết | Luyện tập |
+|---|---|---|
+| `/` | Danh sách các cấp | |
+| `/hsk1/` | 15 bài học, 14 mục ngữ pháp, 11 nhóm động từ, 6 bài luyện nói (953 câu) | 9 bài, 300 từ (HSK Sheet, hsk.zira.vn), luyện gõ, mẹo nhớ 248 chữ |
+| `/hsk2/` | 14 mục ngữ pháp, 4 nhóm động từ (211 câu) | 9 bài, 200 từ mới (đề cương 2025) + bảng ôn HSK 1, luyện gõ, mẹo nhớ 123 chữ mới |
+| `/hsk3/` | 11 mục ngữ pháp, 4 nhóm động từ (136 câu) | sắp có |
+| `/hsk4/` | 8 mục ngữ pháp, 2 nhóm động từ (80 câu) | sắp có |
+| `/hsk5/` | 6 mục ngữ pháp (30 câu) | sắp có |
+| `/hsk6/` | 5 mục ngữ pháp (25 câu) | sắp có |
+
+Phần lý thuyết là kiến thức của trang cũ `xuexi_hanyu` (zh-svo · phân tích câu, zh-chunks · học theo từ),
+chia theo cấp: mỗi câu tách sẵn từng từ, pinyin trên từng chữ, nhãn chức vụ (chủ ngữ, vị ngữ, tân ngữ,
+bổ ngữ, định ngữ, trạng ngữ…) dưới mỗi từ, khung câu và bản dịch; mỗi mục có danh sách từ kèm nghĩa.
+Nhóm ghi nhiều cấp (HSK2–4, HSK1–3) nằm ở trang của cấp thấp nhất.
 
 ## Cấu trúc
 
 ```
 src/
-  index.html        danh sách cấp
-  hsk1/index.html   trang HSK 1: dữ liệu bài tập + cấu hình LEVEL
-  hsk2/index.html   trang HSK 2
-  assets/hsk.css    theme chung (noir, Google Sans, góc vuông)
-  assets/hsk.js     phần chạy chung: dựng 9 bài, bảng từ mới, luyện gõ, mẹo nhớ
-  data/             danh sách từ (hsk1-300.js, hsk2-200.js) và mẹo nhớ chữ (meo-hsk1.js, meo-hsk2.js)
+  index.html             danh sách cấp
+  hsk1/, hsk2/           trang có cả lý thuyết và luyện tập: dữ liệu bài tập + cấu hình LEVEL
+  hsk3/ … hsk6/          trang mới có lý thuyết
+  assets/hsk.css         theme chung (noir, Google Sans, góc vuông)
+  assets/hsk.js          phần luyện tập: 9 bài, bảng từ mới, luyện gõ, mẹo nhớ
+  assets/lythuyet.js     phần lý thuyết
+  assets/hanyu-syntax.js phân tích cú pháp câu (lấy nguyên từ xuexi_hanyu)
+  data/hsk1-300.js, hsk2-200.js   danh sách từ của từng cấp
+  data/meo-hsk1.js, meo-hsk2.js   mẹo nhớ chữ Hán mới của từng cấp
+  data/lythuyet-hskN.js           lý thuyết từng cấp: nhóm, câu đã tách từ, từ điển
+  data/hanyu-pos.js               bảng từ loại tính sẵn trên cả kho câu (để phân tích giống bản gốc)
+tools/
+  tach-ly-thuyet.py      tách data.json của xuexi_hanyu thành data/lythuyet-hskN.js
 ```
 
-Thêm một cấp mới: tạo `data/hskN-….js` (danh sách từ) và `data/meo-hskN.js` (mẹo cho chữ mới của cấp),
-chép `hsk2/index.html` thành `hskN/index.html` rồi thay dữ liệu bài và cấu hình `LEVEL`,
-thêm thẻ ở `src/index.html` và link ở thanh chọn cấp của các trang.
+`data.json` gốc nằm trong lịch sử git của repo `language_study` (thư mục `xuexi_hanyu/src/hanyu/`).
+Muốn dựng lại phần lý thuyết: lấy file đó ra rồi chạy `python tools/tach-ly-thuyet.py <đường dẫn data.json>`.
 
-Tiến độ luyện gõ và chữ đã nhớ lưu trong trình duyệt (localStorage), mỗi cấp một khóa riêng.
+Thêm phần luyện tập cho một cấp: tạo `data/hskN-….js` (danh sách từ) và `data/meo-hskN.js` (mẹo cho chữ
+mới của cấp), lấy `hsk2/index.html` làm mẫu cho `hskN/index.html`, thay dữ liệu bài và cấu hình `LEVEL`.
+
+Tiến độ luyện gõ, chữ đã nhớ và các nút bật/tắt của phần lý thuyết lưu trong trình duyệt (localStorage).
 
 ## Xem thử
 

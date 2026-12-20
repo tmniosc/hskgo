@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập HSK 4 · 3.0</title>
+<link rel="stylesheet" href="../assets/hsk.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <h1>Luyện tập HSK 4 · 3.0 <span class="zh">汉语水平考试</span></h1>
+    <p class="summary">Phần lý thuyết của HSK 4: các điểm ngữ pháp và động từ theo nhóm nghĩa, mỗi câu tách sẵn từng từ, pinyin trên từng chữ và nhãn chức vụ dưới mỗi từ.
+      Phần luyện tập (9 bài, bảng từ mới, mẹo nhớ chữ Hán) của cấp này sắp có.</p>
+    <div class="facts">
+      <span class="fact done"><b>Trạng thái</b> lý thuyết</span>
+      <span class="fact"><b>Mục</b> <span id="f-muc">–</span></span>
+      <span class="fact"><b>Câu</b> <span id="f-cau">–</span></span>
+      <span class="fact"><b>Luyện tập</b> sắp có</span>
+      <span class="fact"><b>Cập nhật</b> 2026-12-20</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="side">
+  <div class="label">Mục lục</div>
+  <ol id="toc"></ol>
+</aside>
+
+<main id="main">
+  <div class="card-head">Phần 1 · Lý thuyết</div>
+  <div id="ly-thuyet"></div>
+  <div class="card-head part-head">Phần 2 · Luyện tập</div>
+  <div class="callout"><p>Bài luyện tập, bảng từ mới và mẹo nhớ chữ Hán của HSK 4 sắp có.</p></div>
+  <a class="next-level no-print" href="../hsk5/"><small>Học xong HSK 4?</small>Lên HSK 5 →</a>
+  <footer><a class="home" href="../">← Tất cả các cấp</a> · HSK 4 · 3.0 — lý thuyết · 2026-12-20</footer>
+</main>
+<aside class="side right">
+  <div class="label">Cấp</div>
+  <div class="tools">
+    <a class="btn" href="../hsk3/">← HSK 3</a>
+    <a class="btn" href="../hsk5/">HSK 5 →</a>
+  </div>
+</aside>
+</div>
+
+<script src="../data/lythuyet-hsk4.js"></script>
+<script src="../data/hanyu-pos.js"></script>
+<script src="../assets/hanyu-syntax.js"></script>
+<script src="../assets/lythuyet.js"></script>
+<script>
+document.getElementById('f-muc').textContent = LY_THUYET.groups.length;
+document.getElementById('f-cau').textContent = LY_THUYET.sents.length;
+</script>
+</body>
+</html>
