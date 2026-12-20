@@ -25,12 +25,21 @@
 @font-face { font-family: 'Google Sans'; font-style: italic; font-weight: 400; font-display: swap;
   src: url(fonts/google-sans-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* Chữ Hán không in đậm: phông "Han" chỉ phủ dải chữ Hán / dấu câu CJK và dùng bản THƯỜNG của phông chữ Hán có trên máy
+   cho MỌI độ đậm (100–900), nên tiêu đề, <b>, <strong> có chữ Hán vẫn hiện nét thường (bản đậm của các phông này không đẹp).
+   Chữ Việt / Latinh không nằm trong dải này nên vẫn đậm như cũ. */
+@font-face { font-family: "Han"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: local("Microsoft YaHei"), local("MicrosoftYaHei"), local("PingFang SC Regular"), local("PingFangSC-Regular"),
+       local("Noto Sans SC Regular"), local("NotoSansSC-Regular"), local("Noto Sans CJK SC Regular"), local("NotoSansCJKsc-Regular"),
+       local("Source Han Sans SC Regular"), local("SourceHanSansSC-Regular"), local("Hiragino Sans GB W3"), local("HiraginoSansGB-W3");
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F; }
+
 :root {
   --bg: #0b0b0b; --panel: #121212; --line: #242424; --line-strong: #3a3a3a;
   --text: #cfcfcf; --muted: #858585; --head: #fff; --paper: #f0f0f0; --grey: #a6a6a6;
   --danger: #c62828; --danger-text: #ff6b6b;
-  --sans: "Google Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --zh: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
+  --sans: "Google Sans", "Han", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --zh: "Han", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
   --display: var(--sans);
   --side: 280px;
   --page: 1520px;   /* 280 + 960 (nội dung) + 280 */
@@ -255,7 +264,7 @@ tr.bad input.go { border-color: var(--danger); }
 .lt-g[open] > summary { border-bottom: 1px solid var(--line); }
 .lt-no { font: 600 11px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); min-width: 5.5em; }
 .lt-t { color: var(--head); font-weight: 600; font-size: 16px; }
-.lt-t, .lt-t[lang] { font-family: "Google Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; font-size: 16px; }
+.lt-t, .lt-t[lang] { font-family: "Google Sans", "Han", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; font-size: 16px; }
 .lt-sub { color: var(--grey); font-size: 13.5px; }
 .lt-lv { font: 600 10.5px var(--display); letter-spacing: .08em; border: 1px solid var(--line-strong); padding: 0 6px; color: var(--muted); }
 .lt-n { margin-left: auto; color: var(--muted); font-size: 12.5px; }
