@@ -1,17 +1,17 @@
 # hskgo · Học HSK theo cấp
 
 Trang học HSK (bản 3.0), mỗi cấp một trang riêng. Học xong cấp n rồi lên cấp n+1.
-Mỗi trang có hai phần: **lý thuyết** ở trên (học theo câu: khối chức vụ, thẻ từ, thước 7±2; bảng từ mới; mẹo nhớ chữ Hán), **luyện tập** ở dưới (9 bài).
+Mỗi trang có hai phần: **lý thuyết** ở trên (học theo câu: khối chức vụ, thẻ từ, thước 7±2; bảng từ mới; mẹo nhớ chữ Hán), **luyện tập** ở dưới (10 bài, bài 1 là luyện gõ từ mới).
 
 | Đường dẫn | Lý thuyết | Luyện tập |
 |---|---|---|
 | `/` | Danh sách các cấp | |
-| `/hsk1/` | 15 bài học, 14 mục ngữ pháp, 11 nhóm động từ, 6 bài luyện nói (953 câu); 300 từ (HSK Sheet, hsk.zira.vn); mẹo nhớ 248 chữ | luyện gõ từ mới + 9 bài |
-| `/hsk2/` | 14 mục ngữ pháp, 4 nhóm động từ (211 câu); 200 từ mới (đề cương 2025) + bảng ôn HSK 1; mẹo nhớ 123 chữ mới | luyện gõ từ mới + 9 bài |
-| `/hsk3/` | 11 mục ngữ pháp, 4 nhóm động từ (136 câu); 500 từ mới (đề cương 2025) + bảng ôn HSK 1–2; mẹo nhớ 284 chữ mới | luyện gõ từ mới + 9 bài |
-| `/hsk4/` | 8 mục ngữ pháp, 2 nhóm động từ (80 câu); 1000 từ mới (đề cương 2025) + bảng ôn HSK 1–3; mẹo nhớ 441 chữ mới | luyện gõ từ mới + 9 bài |
-| `/hsk5/` | 6 mục ngữ pháp (30 câu); 1600 từ mới (đề cương 2025) + bảng ôn HSK 1–4; mẹo nhớ 431 chữ mới | luyện gõ từ mới + 9 bài |
-| `/hsk6/` | 5 mục ngữ pháp (25 câu); 1800 từ mới (đề cương 2025) + bảng ôn HSK 1–5; mẹo nhớ 413 chữ mới | luyện gõ từ mới + 9 bài |
+| `/hsk1/` | 15 bài học, 14 mục ngữ pháp, 11 nhóm động từ, 6 bài luyện nói (953 câu); 300 từ (HSK Sheet, hsk.zira.vn); mẹo nhớ 248 chữ | 10 bài (bài 1: luyện gõ từ mới) |
+| `/hsk2/` | 14 mục ngữ pháp, 4 nhóm động từ (211 câu); 200 từ mới (đề cương 2025) + bảng ôn HSK 1; mẹo nhớ 123 chữ mới | 10 bài (bài 1: luyện gõ từ mới) |
+| `/hsk3/` | 11 mục ngữ pháp, 4 nhóm động từ (136 câu); 500 từ mới (đề cương 2025) + bảng ôn HSK 1–2; mẹo nhớ 284 chữ mới | 10 bài (bài 1: luyện gõ từ mới) |
+| `/hsk4/` | 8 mục ngữ pháp, 2 nhóm động từ (80 câu); 1000 từ mới (đề cương 2025) + bảng ôn HSK 1–3; mẹo nhớ 441 chữ mới | 10 bài (bài 1: luyện gõ từ mới) |
+| `/hsk5/` | 6 mục ngữ pháp (30 câu); 1600 từ mới (đề cương 2025) + bảng ôn HSK 1–4; mẹo nhớ 431 chữ mới | 10 bài (bài 1: luyện gõ từ mới) |
+| `/hsk6/` | 5 mục ngữ pháp (25 câu); 1800 từ mới (đề cương 2025) + bảng ôn HSK 1–5; mẹo nhớ 413 chữ mới | 10 bài (bài 1: luyện gõ từ mới) |
 
 Phần lý thuyết là kiến thức của trang cũ `xuexi_hanyu` (zh-svo · phân tích câu, zh-chunks · học theo từ),
 chia theo cấp: mỗi câu tách sẵn từng từ, pinyin trên từng chữ, nhãn chức vụ (chủ ngữ, vị ngữ, tân ngữ,
@@ -24,9 +24,9 @@ Nhóm ghi nhiều cấp (HSK2–4, HSK1–3) nằm ở trang của cấp thấp 
 src/
   index.html             danh sách cấp
   hsk1/ … hsk6/          mỗi trang: lý thuyết (mẹo nhớ chữ → từ mới → bảng nhãn → ngữ pháp → động từ → bài học → luyện nói)
-                         và luyện tập (luyện gõ từ mới + 9 bài); dữ liệu bài tập + cấu hình LEVEL
+                         và luyện tập (10 bài: bài 1 luyện gõ từ mới, bài 2–10); dữ liệu bài tập + cấu hình LEVEL
   assets/hsk.css         theme chung (noir, Google Sans, góc vuông)
-  assets/hsk.js          phần luyện tập: 9 bài, bảng từ mới, luyện gõ, mẹo nhớ
+  assets/hsk.js          phần luyện tập: 10 bài (bài 1 luyện gõ từ mới), bảng từ mới, mẹo nhớ
   assets/lythuyet.js     phần lý thuyết
   assets/hanyu-syntax.js phân tích cú pháp câu (lấy nguyên từ xuexi_hanyu)
   data/hsk1-300.js … hsk6-1800-5.js  danh sách từ của từng cấp (HSK 5 chia 4 tệp, HSK 6 chia 5 tệp)

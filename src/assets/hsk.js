@@ -13,12 +13,14 @@ const blank = (ans, cls = '') => {
   const tag = /\bline\b/.test(cls) ? 'div' : 'span';
   return `<${tag} class="blank ${cls}" role="button" tabindex="0" aria-expanded="false" aria-label="Bấm để xem đáp án"><span class="q"></span><span class="a">${ans}</span></${tag}>`;
 };
+// Số bài hiện trên trang: Bài 1 là Luyện gõ từ mới, các bài b1…b9 hiện là Bài 2…10 (id giữ nguyên).
+const SO_BAI = id => id === 'luyen-go' ? 1 : +id.slice(1) + 1;
 const sec = (id, no, title, lede, body) =>
-  `<section id="${id}" data-title="${esc(title)}"><h2><span class="no">${no}</span>${esc(title)}</h2><p class="lede">${lede}</p>${body}</section>`;
+  `<section id="${id}" data-title="${esc(title)}"><h2><span class="no">${SO_BAI(id)}</span>${esc(title)}</h2><p class="lede">${lede}</p>${body}</section>`;
 
 const parts = [];
 
-// Bài 1
+// b1 · hiện là Bài 2
 parts.push(sec('b1', 1, 'Nối từ với nghĩa tiếng Việt', 'Nối từ tiếng Trung ở cột A với nghĩa tương ứng ở cột B. Bấm ô trống để xem chữ cái đúng.',
   `<div class="match"><div>
      <div class="colhead">Cột A</div>
@@ -28,43 +30,43 @@ parts.push(sec('b1', 1, 'Nối từ với nghĩa tiếng Việt', 'Nối từ ti
      ${B1.b.map((m, i) => `<div class="item"><span class="k">${String.fromCharCode(65 + i)}.</span><span>${esc(m)}</span></div>`).join('')}
    </div></div>`));
 
-// Bài 2
+// b2 · hiện là Bài 3
 parts.push(sec('b2', 2, 'Điền chữ Hán còn thiếu', 'Điền chữ Hán dựa vào pinyin và nghĩa tiếng Việt.',
   `<div class="table-wrap"><table><thead><tr><th class="num">STT</th><th>Pinyin</th><th>Nghĩa tiếng Việt</th><th>Chữ Hán</th></tr></thead><tbody>
    ${B2.map(([p, v, h], i) => `<tr><td class="num">${i + 1}</td><td>${py(p)}</td><td>${esc(v)}</td><td>${blank(zh(h))}</td></tr>`).join('')}
    </tbody></table></div>`));
 
-// Bài 3
+// b3 · hiện là Bài 4
 parts.push(sec('b3', 3, 'Chọn đáp án đúng', 'Chọn A, B, C hoặc D. Bấm phương án để thử, hoặc bấm ô trống để xem đáp án.',
   B3.map(([q, opts, k], i) => `<div class="mcq" data-key="${k}"><div class="stem"><span class="n">${i + 1}.</span><span>${esc(q)}</span>${blank(`<b>${'ABCD'[k]}</b> · ${zh(opts[k])}`)}</div>
     <div class="opts">${opts.map((o, j) => `<button class="opt${j === k ? ' key' : ''}" type="button" data-j="${j}"><b>${'ABCD'[j]}</b>${zh(o)}</button>`).join('')}</div></div>`).join('')));
 
-// Bài 4
+// b4 · hiện là Bài 5
 parts.push(sec('b4', 4, 'Điền từ thích hợp vào câu', 'Chọn từ trong khung để hoàn thành câu. Mỗi từ chỉ dùng một lần.',
   `<div class="callout"><div class="label">Từ cho sẵn</div><div class="bank">${B4_BANK.map(w => `<span class="chip" data-w="${esc(w)}">${zh(w)}</span>`).join('')}</div></div>
    <ol class="qlist">${B4.map(([a, w, b]) => `<li>${zh(a)}${blank(zh(w), 'b4')}${zh(b)}</li>`).join('')}</ol>`));
 
-// Bài 5
+// b5 · hiện là Bài 6
 parts.push(sec('b5', 5, 'Tìm và sửa lỗi sai', 'Mỗi câu có một lỗi sai về từ vựng hoặc ngữ pháp. Tìm và sửa lại.',
   `<ol class="qlist">${B5.map(([sai, dung, why]) => `<li>${zh(sai)}${blank(`${zh(dung)}<span class="why">${esc(why)}</span>`, 'line')}</li>`).join('')}</ol>`));
 
-// Bài 6
+// b6 · hiện là Bài 7
 parts.push(sec('b6', 6, 'Sắp xếp từ thành câu hoàn chỉnh', 'Sắp xếp các từ sau thành câu đúng.',
   `<ol class="qlist">${B6.map(([w, a, p, note]) => `<li><div class="chips">${w.split(' / ').map(x => `<span class="chip">${zh(x)}</span>`).join('')}</div>
      ${blank(`${zh(a)} ${py(p)}${note ? `<span class="why">${esc(note)}</span>` : ''}`, 'line')}</li>`).join('')}</ol>`));
 
-// Bài 7
+// b7 · hiện là Bài 8
 parts.push(sec('b7', 7, 'Dịch câu tiếng Việt sang tiếng Trung', 'Dịch các câu sau, dùng từ vựng trong bảng từ mới.',
   `<ol class="qlist">${B7.map(([v, a, p, note]) => `<li><span class="vi">${esc(v)}</span>
      ${blank(`${zh(a)} ${say(a)} ${py(p)}${note ? `<span class="why">${esc(note)}</span>` : ''}`, 'line')}</li>`).join('')}</ol>`));
 
-// Bài 8
+// b8 · hiện là Bài 9
 parts.push(sec('b8', 8, 'Đọc đoạn văn và trả lời câu hỏi', 'Đọc đoạn văn, rồi trả lời câu hỏi bằng tiếng Trung.',
   `<div class="reading"><h4>${zh(B8_TITLE)} ${say(B8_TEXT.join(''))}</h4>${B8_TEXT.map(t => `<p>${zh(t)}</p>`).join('')}
      ${blank(`<span class="vi"><b>Bản dịch:</b> ${esc(B8_VI)}</span>`, 'line block')}</div>
    <ol class="qlist">${B8.map(([q, a]) => `<li>${zh(q)} ${say(q)}${blank(zh(a), 'line')}</li>`).join('')}</ol>`));
 
-// Bài 9
+// b9 · hiện là Bài 10
 parts.push(sec('b9', 9, 'Vận dụng: viết đoạn văn', 'Viết đoạn văn tiếng Trung theo 3 chủ đề. Ô từ bắt buộc sẽ sáng lên khi bạn đã dùng tới.',
   B9.map((t, i) => `<div class="write" data-min="${t.min}" data-max="${t.max}">
      <h3>Chủ đề ${i + 1}: ${zh(t.zh)} – ${esc(t.vi)}</h3>
@@ -88,7 +90,7 @@ Object.entries(LEVEL.bo).forEach(([k, b]) => {
 const partsLT = [];   // Từ mới, Mẹo nhớ chữ Hán: thuộc Phần 1 · Lý thuyết
 // Bảng từ mới dựng cho hai mục: "Từ mới" (xem để học, ở Lý thuyết) và "Luyện gõ từ mới" (gõ để tự kiểm tra, ở Luyện tập).
 // Hai mục dùng chung kết quả gõ (st.kq): bảng xem tô xanh/đỏ theo kết quả gõ.
-const bangTuHtml = (id, go) => `<section id="${id}" class="bang-tu" data-title="${go ? 'Luyện gõ từ mới' : 'Từ mới'}"><h2><span class="no">${go ? '打' : '词'}</span>${go ? 'Luyện gõ từ mới' : 'Từ mới'}</h2>
+const bangTuHtml = (id, go) => `<section id="${id}" class="bang-tu" data-title="${go ? 'Luyện gõ từ mới' : 'Từ mới'}"><h2><span class="no">${go ? SO_BAI('luyen-go') : '词'}</span>${go ? 'Luyện gõ từ mới' : 'Từ mới'}</h2>
   <p class="lede"><span class="v-lede"></span> ${go
     ? 'Đọc nghĩa rồi gõ chữ Hán, hoặc gõ pinyin nếu máy chưa có bộ gõ tiếng Trung. Bấm <b>Enter</b> để chấm và sang từ kế tiếp. Kết quả được lưu trên máy này.'
     : 'Xem để học; bấm <b>Che nghĩa</b> hoặc <b>Che pinyin</b> để tự nhớ. Tự kiểm tra bằng cách gõ ở mục <a href="#luyen-go">Luyện gõ từ mới</a> trong phần Luyện tập.'}</p>
@@ -134,7 +136,7 @@ const secText = {};
 ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'].forEach(id => { secText[id] = $('#' + id).textContent; });
 const TAT_CA_TU = [...new Set(Object.values(BO_TU).flatMap(b => b.g.flatMap(g => g[1].map(w => w[0]))))];
 
-// Câu ví dụ: lấy từ chính các bài trong phiếu (ưu tiên câu có bản dịch ở bài 7)
+// Câu ví dụ: lấy từ chính các bài trong phiếu (ưu tiên câu có bản dịch ở b7)
 const VIDU = [
   ...B7.map(([v, a]) => ({ zh: a, vi: v, b: 7 })),
   ...B6.map(x => ({ zh: x[1], b: 6 })),
@@ -174,7 +176,7 @@ const meoTip = h => [...h].filter(c => MEO_TIP[c]).map(c => `${c} (${MEO_TIP[c][
 
 function viDuHtml(h, che, rieng) {
   const v = rieng || VIDU_CUA[h];
-  const inb = Object.keys(secText).filter(id => secText[id].includes(h)).map(id => `<span class="tag">B${id.slice(1)}</span>`).join('');
+  const inb = Object.keys(secText).filter(id => secText[id].includes(h)).map(id => `<span class="tag">B${SO_BAI(id)}</span>`).join('');
   if (!v) return `<span class="tags">${inb}</span>`;
   const cau = esc(v.zh).split(h).join(che ? '＿'.repeat([...h].length) : `<u>${h}</u>`);
   return `<span class="zh" lang="zh-CN">${cau}</span>${v.vi ? `<span class="vi">${esc(v.vi)}</span>` : ''}<span class="tags">${inb}</span>`;
@@ -410,9 +412,9 @@ document.addEventListener('click', e => {
   if (!b || e.target.closest('.say')) return;
   b.classList.toggle('on');
   b.setAttribute('aria-expanded', b.classList.contains('on'));
-  // Bài 4: tô từ đã dùng trong khung
+  // b4 (Bài 5): tô từ đã dùng trong khung
   if (b.classList.contains('b4')) markBank();
-  // Bài 3: hiện đáp án thì tô luôn phương án đúng
+  // b3 (Bài 4): hiện đáp án thì tô luôn phương án đúng
   const mcq = b.closest('.mcq');
   if (mcq) mcq.querySelectorAll('.opt').forEach(o => o.classList.toggle('right', b.classList.contains('on') && o.classList.contains('key')));
   updateMeter();
@@ -422,7 +424,7 @@ function markBank() {
   document.querySelectorAll('#b4 .bank .chip').forEach(c => c.classList.toggle('used', used.includes(c.dataset.w)));
 }
 
-/* ---- Bài 3: bấm phương án ---- */
+/* ---- b3 (Bài 4): bấm phương án ---- */
 document.querySelectorAll('.mcq').forEach(m => m.addEventListener('click', e => {
   const o = e.target.closest('.opt');
   if (!o) return;
@@ -434,7 +436,7 @@ document.querySelectorAll('.mcq').forEach(m => m.addEventListener('click', e => 
   updateMeter();
 }));
 
-/* ---- Bài 9: đếm chữ Hán và từ bắt buộc ---- */
+/* ---- b9 (Bài 10): đếm chữ Hán và từ bắt buộc ---- */
 document.querySelectorAll('.write').forEach(w => {
   const ta = w.querySelector('textarea'), bs = w.querySelectorAll('.count b');
   const min = +w.dataset.min, max = +w.dataset.max;
@@ -486,8 +488,10 @@ $('#b-hide').onclick = () => { document.querySelectorAll('main .blank').forEach(
 const secs = [...document.querySelectorAll('main section[id]')];
 const tocItem = s => {
   const n = s.querySelectorAll('.blank').length;
-  const no = /^b\d/.test(s.id) ? `Bài ${s.id.slice(1)}. ` : '';
-  return `<li><a href="#${s.id}">${no}${esc(s.dataset.title)}${/^b\d/.test(s.id) ? `<small>${n}</small>` : ''}</a></li>`;
+  const go = s.id === 'luyen-go', bai = go || /^b\d/.test(s.id);
+  const no = bai ? `Bài ${SO_BAI(s.id)}. ` : '';
+  const dem = go ? demTu(Object.values(BO_TU)[0].g) : n;   // Luyện gõ: số từ mới của cấp; bài khác: số ô trống
+  return `<li><a href="#${s.id}">${no}${esc(s.dataset.title)}${bai ? `<small>${dem}</small>` : ''}</a></li>`;
 };
 const moc = $('#luyen-tap');
 const secLT = secs.filter(s => moc && (s.compareDocumentPosition(moc) & Node.DOCUMENT_POSITION_FOLLOWING)), secLuyen = secs.filter(s => !secLT.includes(s));

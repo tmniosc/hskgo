@@ -284,54 +284,54 @@ tr.bad input.go { border-color: var(--danger); }
 /* một câu
    Cùng một khung hình ở cả ba cách xem Khối · Từ · Chữ: khung khối, ô từ, ô chữ luôn chiếm chỗ như nhau,
    chỉ đổi màu viền. Khoảng cách pinyin–chữ và vị trí nhãn không đổi khi đổi cách xem.
+   Khung (khối ở Khối, ô từ ở Từ) chỉ bao pinyin và chữ; nhãn nằm bên dưới, ngoài khung.
    Dòng pinyin và dòng nhãn chỉ chiếm chỗ khi đang hiện: tắt Pinyin, tắt Nhãn (hoặc xem Chữ, không có nhãn)
    thì ô chữ thấp lại. */
 .lt-s { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .lt-s:last-child { border-bottom: 0; }
 .lt-spk { flex: 0 0 auto; align-self: flex-start; margin-top: 24px; padding: 0 6px; border: 1px solid var(--line-strong); font: 700 12px/20px var(--display); color: var(--muted); }
 .lt-line { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 6px; flex: 1 1 auto; min-width: 0; }
-/* dấu câu: ngang hàng với chữ Hán (bù đúng phần viền + đệm + pinyin phía trên chữ) */
+/* dấu câu: ngang hàng với chữ Hán (bù đúng phần đệm + viền + pinyin phía trên chữ) */
 .lt-p { align-self: flex-start; padding-top: 20px; font: 22px/1.3 var(--zh); color: var(--muted); margin: 0 -2px; }
-/* khối: mọi khối trong một hàng cao bằng nhau, nhãn khối nằm đúng chỗ dòng nhãn của từ */
-.lt-ck { position: relative; display: inline-flex; flex-direction: column; border: 1px solid transparent; padding: 3px 4px; }
-.lt-ckw { display: flex; flex-wrap: wrap; gap: 2px; }
-.lt-cl { display: none; position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 700 11px/14px var(--display); letter-spacing: .04em;
+/* khối: mọi khối trong một hàng cao bằng nhau. Khung khối vẽ bằng ::before, chỉ phủ phần pinyin + chữ;
+   dòng nhãn (nhãn khối nằm đúng chỗ dòng nhãn của từ) ở dưới khung. */
+.lt-ck { position: relative; display: inline-flex; flex-direction: column; padding: 4px 5px 3px; }
+.lt-ck::before { content: ""; position: absolute; inset: 0; border: 1px solid transparent; pointer-events: none; }
+.lt-ckw { position: relative; display: flex; flex-wrap: wrap; gap: 2px; }
+.lt-cl { display: none; position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font: 700 11px/14px var(--display); letter-spacing: .04em;
   color: var(--muted); white-space: nowrap; cursor: help; }
-/* từ: ô có viền trong suốt sẵn, pinyin trên từng chữ (cùng màu chữ), dòng nhãn bên dưới */
-.lt-w { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 2px 1px; border: 1px solid transparent; }
-.lt-z { display: inline-flex; gap: 2px; font: 22px/1.3 var(--zh); color: var(--head); white-space: nowrap; }
+/* từ: ô từ (.lt-z) có viền trong suốt sẵn, pinyin trên từng chữ (cùng màu chữ); dòng nhãn dưới ô */
+.lt-w { display: inline-flex; flex-direction: column; align-items: center; }
+.lt-z { display: inline-flex; gap: 2px; padding: 4px 2px 1px; border: 1px solid transparent; font: 22px/1.3 var(--zh); color: var(--head); white-space: nowrap; }
 .lt-c { display: inline-block; border: 1px solid transparent; padding: 0 2px; }
 .lt-z rt { font: 11px/1.3 var(--sans); color: inherit; padding-bottom: 2px; }
-.lt-f { display: none; margin-top: 3px; font: 700 11px/14px var(--display); letter-spacing: .04em; color: var(--muted); white-space: nowrap; visibility: hidden; }
+.lt-f { display: none; margin-top: 7px; font: 700 11px/14px var(--display); letter-spacing: .04em; color: var(--muted); white-space: nowrap; visibility: hidden; }
 /* dòng nhãn: có ở Khối (nhãn khối nằm đè lên dòng này) và Từ (nhãn từng từ), khi nút Nhãn đang bật */
 .v-khoi:not(.no-nhan) .lt-f, .v-tu:not(.no-nhan) .lt-f { display: block; }
 .v-tu:not(.no-nhan) .lt-f { visibility: visible; }
 .v-khoi:not(.no-nhan) .lt-cl { display: block; }
+/* có dòng nhãn: khung khối dừng ngay dưới chữ (cách chữ như khi không có nhãn), nhãn nằm ngoài khung */
+.v-khoi:not(.no-nhan) .lt-ck::before { bottom: 21px; }
 /* tắt pinyin: bỏ hẳn dòng pinyin, dấu câu và nhãn người nói dịch lên cho thẳng hàng với chữ */
 #ly-thuyet.no-py rt { display: none; }
 #ly-thuyet.no-py .lt-p { padding-top: 9px; }
 #ly-thuyet.no-py .lt-spk { margin-top: 12px; }
-.lt-w.on { outline: 1px solid #777; outline-offset: 1px; }
-/* từ đang học: tô nền sáng, chữ và pinyin màu tối */
-.lt-w.t { background: var(--paper); }
-.lt-w.t .lt-z { color: #000; }
-/* ở Từ, nhãn nằm trong ô tô sáng: chữ đen cho tương phản */
-#ly-thuyet .lt-w.t .lt-f { color: #000; }
-/* ở Khối, dòng nhãn là của cả khối: nền sáng chỉ phủ phần pinyin và chữ, nhãn khối vẫn nằm trên nền tối */
-.v-khoi:not(.no-nhan) .lt-w.t { background: linear-gradient(var(--paper), var(--paper)) top / 100% calc(100% - 18px) no-repeat; }
+.lt-w.on .lt-z { outline: 1px solid #777; outline-offset: 1px; }
+/* từ đang học: tô nền sáng phần pinyin + chữ, chữ và pinyin màu tối; nhãn ở ngoài nên vẫn trên nền tối */
+.lt-w.t .lt-z { background: var(--paper); color: #000; }
 /* Khối: khung theo chức vụ; liền = nòng cốt / bắt buộc, nét đứt = tháo ra được */
-.v-khoi .lt-ck { border-color: #555; }
-.v-khoi .lt-ck.k-s, .v-khoi .lt-ck.k-v { border-color: var(--head); }
-.v-khoi .lt-ck.k-v { background: #1b1b1b; }
-.v-khoi .lt-ck.k-o, .v-khoi .lt-ck.k-c { border-color: #9a9a9a; }
-.v-khoi .lt-ck.k-opt { border-style: dashed; }
+.v-khoi .lt-ck::before { border-color: #555; }
+.v-khoi .lt-ck.k-s::before, .v-khoi .lt-ck.k-v::before { border-color: var(--head); }
+.v-khoi .lt-ck.k-v::before { background: #1b1b1b; }
+.v-khoi .lt-ck.k-o::before, .v-khoi .lt-ck.k-c::before { border-color: #9a9a9a; }
+.v-khoi .lt-ck.k-opt::before { border-style: dashed; }
 .v-khoi .lt-ck.k-s .lt-cl, .v-khoi .lt-ck.k-v .lt-cl { color: var(--head); }
 .v-khoi .lt-ck.k-o .lt-cl, .v-khoi .lt-ck.k-c .lt-cl { color: var(--text); }
-/* Từ: mỗi từ một ô (viền theo vai: liền = nòng cốt / bắt buộc, đứt = tháo ra được), nhãn dưới từng từ */
-.v-tu .lt-w { border-color: #555; }
-.v-tu .lt-w.r-core { border-color: var(--head); } .v-tu .lt-w.r-core .lt-f { color: var(--head); }
-.v-tu .lt-w.r-req { border-color: #9a9a9a; } .v-tu .lt-w.r-req .lt-f { color: var(--text); }
-.v-tu .lt-w.r-opt { border-style: dashed; }
+/* Từ: mỗi từ một ô (viền theo vai: liền = nòng cốt / bắt buộc, đứt = tháo ra được), nhãn dưới từng ô */
+.v-tu .lt-z { border-color: #555; }
+.v-tu .lt-w.r-core .lt-z { border-color: var(--head); } .v-tu .lt-w.r-core .lt-f { color: var(--head); }
+.v-tu .lt-w.r-req .lt-z { border-color: #9a9a9a; } .v-tu .lt-w.r-req .lt-f { color: var(--text); }
+.v-tu .lt-w.r-opt .lt-z { border-style: dashed; }
 /* Chữ: chỉ thêm khung quanh từng chữ */
 .v-chu .lt-c { border-color: var(--line-strong); }
 .v-chu .lt-w.t .lt-c { border-color: #999; }
