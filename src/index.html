@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Học HSK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
+  html { font-synthesis: style; }   /* chữ Hán (Noto Sans SC 400) không bị tô đậm giả */
 /* Chữ Hán không in đậm: phông "Han" chỉ phủ dải chữ Hán / dấu câu CJK và dùng bản THƯỜNG của phông chữ Hán có trên máy
    cho MỌI độ đậm (100–900), nên tiêu đề, <b>, <strong> có chữ Hán vẫn hiện nét thường (bản đậm của các phông này không đẹp).
    Chữ Việt / Latinh không nằm trong dải này nên vẫn đậm như cũ. */
@@ -22,20 +26,20 @@
   }
   *{box-sizing:border-box}
   body{margin:0; background:var(--bg); color:var(--ink);
-    font:15px/1.55 "Google Sans", "Han", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased}
+    font:15px/1.55 "Google Sans", "Noto Sans SC", "Han", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased}
   .wrap{max-width:1100px; margin:0 auto; padding:48px 16px 64px}
-  .eyebrow{margin:0 0 10px; color:var(--muted); font:500 11.5px "Google Sans", "Han", "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase}
-  h1{margin:0 0 14px; font:600 clamp(30px, 5vw, 50px)/1.08 "Google Sans", "Han", "Segoe UI", system-ui, -apple-system, sans-serif; letter-spacing:-.015em}
+  .eyebrow{margin:0 0 10px; color:var(--muted); font:500 11.5px "Google Sans", "Noto Sans SC", "Han", "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase}
+  h1{margin:0 0 14px; font:600 clamp(30px, 5vw, 50px)/1.08 "Google Sans", "Noto Sans SC", "Han", "Segoe UI", system-ui, -apple-system, sans-serif; letter-spacing:-.015em}
   h1 em{font-style:normal; color:var(--k)}
   .lede{margin:0 0 36px; max-width:760px; color:var(--muted); font-size:16px}
-  h2{margin:36px 0 12px; font:500 11px "Google Sans", "Han", "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  h2{margin:36px 0 12px; font:500 11px "Google Sans", "Noto Sans SC", "Han", "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
   .grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:1px; background:var(--line); border:1px solid var(--line)}  /* mỗi cấp một hàng */
   .card{display:block; padding:18px 18px 20px; background:var(--panel); color:inherit; text-decoration:none; transition:background .12s}
   a.card:hover{background:var(--panel2)}
   a.card:focus-visible{outline:2px solid var(--k); outline-offset:-2px}
   .zh{--k:var(--zh)}
-  .card .n{display:block; margin-bottom:8px; color:var(--k); font:500 10.5px "Google Sans", "Han", "Segoe UI", system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase}
-  .card h3{margin:0 0 4px; font:600 21px/1.2 "Google Sans", "Han", "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--k)}
+  .card .n{display:block; margin-bottom:8px; color:var(--k); font:500 10.5px "Google Sans", "Noto Sans SC", "Han", "Segoe UI", system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase}
+  .card h3{margin:0 0 4px; font:600 21px/1.2 "Google Sans", "Noto Sans SC", "Han", "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--k)}
   .card .tag{margin:0 0 10px; color:var(--ink); font-size:13.5px}
   .card p{margin:0; color:var(--muted); font-size:13.5px}
   .card.soon{--k:var(--muted)}
@@ -46,7 +50,7 @@
 <div class="wrap zh">
   <p class="eyebrow">Học HSK · <span lang="zh">汉语水平考试</span></p>
   <h1>Học <em>HSK</em> theo từng cấp</h1>
-  <p class="lede">Mỗi cấp HSK (bản 3.0) là một trang riêng: phần lý thuyết ở trên (bài học, ngữ pháp, động từ; câu tách từng từ, pinyin trên từng chữ, nhãn chức vụ), phần luyện tập ở dưới (9 bài, bảng từ mới, luyện gõ, mẹo nhớ chữ Hán). Học xong cấp n rồi lên cấp n+1.</p>
+  <p class="lede">Mỗi cấp HSK (bản 3.0) là một trang riêng: phần lý thuyết ở trên (mẹo nhớ chữ Hán, từ mới, rồi ngữ pháp, động từ, bài học học theo câu: câu tách từng từ, pinyin trên từng chữ, nhãn chức vụ), phần luyện tập ở dưới (10 bài, bài 1 là luyện gõ từ mới). Học xong cấp n rồi lên cấp n+1.</p>
 
   <h2>Các trang</h2>
   <div class="grid">
