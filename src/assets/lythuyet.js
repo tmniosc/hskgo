@@ -53,6 +53,11 @@
     voc:   { zh: "独立语", vi: "lời gọi", k: "m", req: "opt", ex: "<b>老兄</b>，好久不见 · <b>喂</b>，你在哪儿", note: "lời gọi, thán từ, đứng tách khỏi câu" }
   };
   const fi = f => FUNC[f] || { zh: "", vi: f || "", k: "m", req: "fn" };
+  // Viết tắt hiện dưới khối và dưới từ; tên đầy đủ hiện khi rê chuột và trong bảng nhãn.
+  const AB = { subj: "S", pred: "V", obj: "O", iobj: "O₁", topic: "T", comp: "C", vcomp: "V₂", pobj: "Oₚ", conj: "V′",
+    attr: "Att", adv: "A", det: "Det", aux: "Aux", asp: "Asp", de: "De", sfp: "Prt", mark: "Cj", voc: "Voc" };
+  const ab = f => AB[f] || f || "";
+  const tenDu = f => `${ab(f)} · ${fi(f).vi}${fi(f).zh ? " " + fi(f).zh : ""}`;
   const POS_VI = { PRON: "đại từ 代词", NOUN: "danh từ 名词", PROPN: "danh từ riêng 专有名词", VERB: "động từ 动词",
     AUX: "động từ năng nguyện 能愿动词", ADP: "giới từ 介词", NUM: "số từ 数词", CLF: "lượng từ 量词", TIME: "từ chỉ thời gian 时间词",
     PART: "trợ từ 助词", ADJ: "tính từ 形容词", ADV: "phó từ 副词", CCONJ: "liên từ 连词", SCONJ: "liên từ 连词", INTJ: "thán từ 叹词" };
@@ -117,7 +122,7 @@
     const t0 = hit.length ? toks[hit[0]] : null;
     const py = d.py || (t0 ? String(t0[1]).replace(/ /g, "") : "");
     const tok = hit.length ? W[hit[0]] : null;
-    const ck = hit.length ? (CHUNK_LAB[chunkOf(W, hit[0])] || fi(chunkOf(W, hit[0])).vi) : "";
+    const ck = hit.length ? `${ab(chunkOf(W, hit[0]))} · ${fi(chunkOf(W, hit[0])).vi}` : "";
     const pos = tok ? (POS_VI[tok.pos] || tok.pos) : "";
     return `<div class="lt-card"><div class="lt-ch"><span class="zh" lang="zh-CN">${esc(w)}</span><span class="py">${esc(py)}</span>${d.n ? `<span class="lt-rank" title="Số thứ tự trong 500 từ thông dụng">#${d.n}</span>` : ""}</div>
       <div class="lt-cv">${esc(gloss(d.vi))}</div>
@@ -142,26 +147,28 @@
     (learn || []).forEach(w => targetIdx(toks, w).forEach(i => tgt.add(i)));
     let html = "", wi = 0, open = null, nChu = 0;
     const words = [], chunks = [];
-    const close = () => { if (open) { html += `<span class="lt-ckw">${open.html}</span><span class="lt-cl">${esc(CHUNK_LAB[open.f] || fi(open.f).vi)}</span></span>`; open = null; } };
+    const close = () => { if (open) { html += `<span class="lt-ckw">${open.html}</span><span class="lt-cl" title="${esc(tenDu(open.f))}">${esc(ab(open.f))}</span></span>`; open = null; } };
+    // số, chữ Latinh không có pinyin: khoảng trắng cứng giữ chiều cao ô pinyin, để chữ và nhãn thẳng hàng
+    const rt = x => x ? esc(x) : "&nbsp;";
     s.t.forEach(t => {
       if (t[3] === "p") { close(); html += `<span class="lt-p">${esc(t[0])}</span>`; return; }
       const i = wi++, w = W[i] || { func: "", vi: "", pos: "", head: -1 };
       const f = fi(w.func), syl = String(t[1]).split(" "), chars = [...t[0]];
       const ruby = t[3] === "x"
-        ? `<span class="lt-c"><ruby>${esc(t[0])}<rt>${esc(String(t[1]).replace(/ /g, ""))}</rt></ruby></span>`
-        : chars.map((c, k) => `<span class="lt-c"><ruby>${esc(c)}<rt>${esc(syl[k] || "")}</rt></ruby></span>`).join("");
+        ? `<span class="lt-c"><ruby>${esc(t[0])}<rt>${rt(String(t[1]).replace(/ /g, ""))}</rt></ruby></span>`
+        : chars.map((c, k) => `<span class="lt-c"><ruby>${esc(c)}<rt>${rt(syl[k])}</rt></ruby></span>`).join("");
       const head = w.head >= 0 && W[w.head] ? " · gắn vào " + W[w.head].w : "";
       const title = `${String(t[1]).replace(/ /g, "")}${w.vi ? " — " + w.vi : ""}${w.pos ? " · " + (POS_VI[w.pos] || w.pos) : ""}${w.func ? " · " + f.vi + (f.zh ? " " + f.zh : "") : ""}${head}`;
       const n = t[3] === "x" ? 1 : chars.length;
       const cls = `lt-w r-${f.req}${n > 1 ? " m" : ""}${tgt.has(i) ? " t" : ""}${t[2] ? " on" : ""}`;
-      const tile = `<span class="${cls}" title="${esc(title)}"><span class="lt-z" lang="zh-CN">${ruby}</span><span class="lt-f">${esc(f.vi)}</span></span>`;
+      const tile = `<span class="${cls}" title="${esc(title)}"><span class="lt-z" lang="zh-CN">${ruby}</span><span class="lt-f">${esc(ab(w.func))}</span></span>`;
       const ck = W.length ? chunkOf(W, i) : "";
       if (!open || open.f !== ck) {
         close();
         const info = fi(ck);
         open = { f: ck, html: "" };
         chunks.push(ck);
-        html += `<span class="lt-ck k-${info.k}${info.req === "opt" ? " opt" : ""}">`;
+        html += `<span class="lt-ck k-${info.k}${info.req === "opt" ? " k-opt" : ""}">`;
       }
       open.html += tile;
       nChu += n;
@@ -259,9 +266,9 @@
   function bangNhan() {
     const nhom = [["core", "Nòng cốt — chủ ngữ, vị ngữ"], ["req", "Bắt buộc — tân ngữ, bổ ngữ: bỏ ra thì câu hỏng hoặc đổi hẳn nghĩa"],
       ["opt", "Tùy ý — định ngữ, trạng ngữ: bỏ ra câu vẫn đúng (khung nét đứt)"], ["fn", "Từ chức năng"]];
-    const rows = nhom.map(([r, t]) => `<tr class="lt-grp"><th colspan="3">${esc(t)}</th></tr>` +
-      Object.values(FUNC).filter(f => f.req === r).map(f =>
-        `<tr><td><span class="lt-tag r-${f.req}">${esc(f.vi)}</span> <span class="zh" lang="zh-CN">${f.zh}</span></td><td class="zh" lang="zh-CN">${f.ex}</td><td>${esc(f.note)}</td></tr>`).join("")).join("");
+    const rows = nhom.map(([r, t]) => `<tr class="lt-grp"><th colspan="4">${esc(t)}</th></tr>` +
+      Object.entries(FUNC).filter(([, f]) => f.req === r).map(([k, f]) =>
+        `<tr><td class="lt-ab"><span class="lt-tag r-${f.req}">${esc(ab(k))}</span></td><td>${esc(f.vi)} <span class="zh" lang="zh-CN">${f.zh}</span></td><td class="zh" lang="zh-CN">${f.ex}</td><td>${esc(f.note)}</td></tr>`).join("")).join("");
     return `<details class="lt-g" id="lt-bang-nhan"><summary><span class="lt-no">Bảng nhãn</span><span class="lt-t">Cách đọc một câu</span>
       <span class="lt-sub">khối chức vụ · từ · chữ · thẻ từ · thước 7±2</span></summary>
       <div class="lt-body lt-static">
@@ -270,10 +277,10 @@
           Đọc theo khối: <span class="zh" lang="zh-CN">我的朋友 | 明天 | 去 | 北京</span> là bốn khối, nhẹ hơn nhiều so với chín chữ.</p>
         <p>Dưới câu: khung câu, pinyin, bản dịch, <b>thước 7±2</b> (câu có bao nhiêu chữ, từ, khối; trí nhớ làm việc giữ được khoảng 7±2 đơn vị, quá 9 thì tô đỏ)
           và <b>thẻ từ</b> của những từ cần học trong câu: pinyin, nghĩa, từ loại, nó nằm ở khối nào trong câu này. Từ có thẻ được tô đặc trong câu.
-          Nút <b>Khối · Từ · Chữ</b> đổi cách xem: Từ hiện nhãn chức vụ dưới từng từ, Chữ tách từng chữ.</p>
+          Nút <b>Khối · Từ · Chữ</b> đổi cách xem: Từ hiện nhãn chức vụ dưới từng từ, Chữ tách từng chữ. Nhãn ghi bằng chữ viết tắt (cột <b>Viết tắt</b> trong bảng dưới); rê chuột lên nhãn để xem tên đầy đủ.</p>
         <p>Một phép thử tách đôi mọi thứ đứng quanh động từ: bỏ nó ra, câu còn đúng không? Còn đúng thì là phần bổ nghĩa (định ngữ, trạng ngữ); hỏng thì là bổ ngữ. Dưới cùng là nòng cốt: chủ ngữ, vị ngữ, tân ngữ.
           Vị ngữ là gốc câu, mọi thứ khác treo vào nó; vị ngữ tiếng Trung có thể là động từ, tính từ, cả danh từ. Trạng ngữ tiếng Trung luôn đứng <b>trước</b> động từ, ngược với tiếng Việt: <span class="zh" lang="zh-CN">我明天去</span> — tôi đi ngày mai.</p>
-        <div class="table-wrap"><table class="lt-tab"><thead><tr><th>Nhãn</th><th>Ví dụ</th><th>Ghi chú</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="table-wrap"><table class="lt-tab"><thead><tr><th>Viết tắt</th><th>Nhãn</th><th>Ví dụ</th><th>Ghi chú</th></tr></thead><tbody>${rows}</tbody></table></div>
         <p class="lt-note">Khung câu: <b>S</b> chủ ngữ · <b>O</b> tân ngữ · <b>O₁</b> tân ngữ gián tiếp · <b>C</b> bổ ngữ · <b>T</b> chủ đề · <b>V₂</b> động từ nối tiếp, quanh vị ngữ của câu.
           Câu được tách từ và gán nhãn tự động bằng luật: đúng với phần lớn câu ngắn, câu dài nhiều vế chỉ là gần đúng. Pinyin lấy từ chính câu nên giữ đúng biến điệu.
           Rê chuột lên một từ để xem pinyin, nghĩa, từ loại, chức vụ và từ nó gắn vào.</p>

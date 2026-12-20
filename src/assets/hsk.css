@@ -257,13 +257,13 @@ section[data-mode="go"] .xem-only, section[data-mode="xem"] .go-only { display: 
 .lt-g[open] > summary { border-bottom: 1px solid var(--line); }
 .lt-no { font: 600 11px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); min-width: 5.5em; }
 .lt-t { color: var(--head); font-weight: 600; font-size: 16px; }
-.lt-t[lang] { font-family: var(--zh); font-size: 18px; }
+.lt-t, .lt-t[lang] { font-family: "Google Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; font-size: 16px; }
 .lt-sub { color: var(--grey); font-size: 13.5px; }
 .lt-lv { font: 600 10.5px var(--display); letter-spacing: .08em; border: 1px solid var(--line-strong); padding: 0 6px; color: var(--muted); }
 .lt-n { margin-left: auto; color: var(--muted); font-size: 12.5px; }
 .lt-body { padding: 8px 16px 14px; }
 .lt-subh { margin: 16px 0 4px; font: 600 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
-.lt-subh.lt-vh { text-transform: none; letter-spacing: .02em; font-size: 14px; color: var(--text); }
+.lt-subh.lt-vh, .lt-subh.lt-other { text-transform: none; letter-spacing: .02em; font-size: 14px; color: var(--text); }
 .lt-subh.lt-vh .zh { font-size: 20px; color: var(--head); }
 .lt-bar .seg .btn + .btn { border-left: 0; }
 /* thanh công cụ lý thuyết ở cột phải */
@@ -274,47 +274,50 @@ section[data-mode="go"] .xem-only, section[data-mode="xem"] .go-only { display: 
 .lt-bar.tools .lt-seg .btn + .btn { border-left: 0; }
 .side.right .tools + .label { margin-top: 22px; }
 
-/* một câu */
+/* một câu
+   Cùng một khung hình ở cả ba cách xem Khối · Từ · Chữ: khung khối, ô từ, ô chữ và dòng nhãn
+   luôn chiếm chỗ như nhau, chỉ đổi màu viền và nhãn nào hiện. Nên khoảng cách pinyin–chữ và
+   vị trí nhãn không nhảy khi bấm đổi cách xem. */
 .lt-s { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .lt-s:last-child { border-bottom: 0; }
-.lt-spk { flex: 0 0 auto; align-self: flex-start; margin-top: 18px; padding: 0 6px; border: 1px solid var(--line-strong); font: 700 12px/20px var(--display); color: var(--muted); }
-.lt-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 6px; flex: 1 1 auto; min-width: 0; }
-.lt-p { font: 20px/1.25 var(--zh); color: var(--muted); align-self: flex-end; padding-bottom: 18px; margin: 0 -2px; }
-/* khối (chunk) */
-.lt-ck { display: inline-flex; flex-direction: column; align-items: stretch; }
-.lt-ckw { display: inline-flex; flex-wrap: wrap; gap: 2px; }
-.lt-cl { margin-top: 3px; text-align: center; font: 600 10px/1.2 var(--display); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
-/* từ, chữ */
-.lt-w { display: inline-flex; flex-direction: column; align-items: center; padding: 0 2px; }
-.lt-z { display: inline-flex; font: 22px/1.25 var(--zh); color: var(--head); white-space: nowrap; }
-.lt-c { display: inline-block; }
-.lt-z rt { font: 11px var(--sans); color: var(--grey); }
-.lt-f { display: none; margin-top: 2px; font: 600 9.5px/1.2 var(--display); color: var(--muted); white-space: nowrap; }
+.lt-spk { flex: 0 0 auto; align-self: flex-start; margin-top: 26px; padding: 0 6px; border: 1px solid var(--line-strong); font: 700 12px/20px var(--display); color: var(--muted); }
+.lt-line { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 6px; flex: 1 1 auto; min-width: 0; }
+/* dấu câu: ngang hàng với chữ Hán (bù đúng phần viền + đệm + pinyin phía trên chữ) */
+.lt-p { align-self: flex-start; padding-top: 24px; font: 22px/1.3 var(--zh); color: var(--muted); margin: 0 -2px; }
+/* khối: mọi khối trong một hàng cao bằng nhau, nhãn khối nằm đúng chỗ dòng nhãn của từ */
+.lt-ck { position: relative; display: inline-flex; flex-direction: column; border: 1px solid transparent; padding: 3px 4px; }
+.lt-ckw { display: flex; flex-wrap: wrap; gap: 2px; }
+.lt-cl { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 700 11px/14px var(--display); letter-spacing: .04em;
+  color: var(--muted); white-space: nowrap; cursor: help; visibility: hidden; }
+/* từ: ô có viền trong suốt sẵn, pinyin trên từng chữ, dòng nhãn luôn giữ chỗ */
+.lt-w { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 2px 1px; border: 1px solid transparent; }
+.lt-z { display: inline-flex; gap: 2px; font: 22px/1.3 var(--zh); color: var(--head); white-space: nowrap; }
+.lt-c { display: inline-block; border: 1px solid transparent; padding: 0 2px; }
+.lt-z rt { font: 11px/1.3 var(--sans); color: var(--grey); padding-bottom: 2px; }
+.lt-f { margin-top: 3px; font: 700 11px/14px var(--display); letter-spacing: .04em; color: var(--muted); white-space: nowrap; visibility: hidden; }
 .lt-w.on { outline: 1px solid #777; outline-offset: 1px; }
 .lt-w.t { background: var(--paper); }
 .lt-w.t .lt-z { color: #000; } .lt-w.t rt { color: #333; }
+/* nhãn dưới từ đang tô nền trắng: chữ tối cho đọc được */
+#ly-thuyet .lt-w.t .lt-f { color: #111; }
 /* Khối: khung theo chức vụ; liền = nòng cốt / bắt buộc, nét đứt = tháo ra được */
-.v-khoi .lt-ck { border: 1px solid #555; padding: 3px 5px 3px; }
+.v-khoi .lt-cl { visibility: visible; }
+.v-khoi .lt-ck { border-color: #555; }
 .v-khoi .lt-ck.k-s, .v-khoi .lt-ck.k-v { border-color: var(--head); }
 .v-khoi .lt-ck.k-v { background: #1b1b1b; }
 .v-khoi .lt-ck.k-o, .v-khoi .lt-ck.k-c { border-color: #9a9a9a; }
-.v-khoi .lt-ck.opt { border-style: dashed; }
+.v-khoi .lt-ck.k-opt { border-style: dashed; }
 .v-khoi .lt-ck.k-s .lt-cl, .v-khoi .lt-ck.k-v .lt-cl { color: var(--head); }
 .v-khoi .lt-ck.k-o .lt-cl, .v-khoi .lt-ck.k-c .lt-cl { color: var(--text); }
-/* Từ: bỏ khung khối, mỗi từ một ô, nhãn chức vụ dưới từng từ */
-.v-tu .lt-ck, .v-chu .lt-ck, .v-tu .lt-ckw, .v-chu .lt-ckw { display: contents; }
-.v-tu .lt-cl, .v-chu .lt-cl { display: none; }
-.v-tu .lt-line, .v-chu .lt-line { gap: 8px 4px; }
-.v-tu .lt-w { border-bottom: 2px solid transparent; padding-bottom: 2px; }
-.v-tu .lt-w.m { box-shadow: inset 0 0 0 1px #555; }
-.v-tu .lt-f { display: block; }
-.v-tu .lt-w.r-core { border-bottom-color: var(--head); } .v-tu .lt-w.r-core .lt-f { color: var(--head); }
-.v-tu .lt-w.r-req { border-bottom-color: #9a9a9a; } .v-tu .lt-w.r-req .lt-f { color: var(--text); }
-.v-tu .lt-w.r-opt { border-bottom: 2px dashed #6a6a6a; }
-/* Chữ: tách từng chữ */
-.v-chu .lt-z { gap: 3px; }
-.v-chu .lt-c { border: 1px solid var(--line-strong); padding: 0 3px; }
-.v-chu .lt-w.t { background: transparent; } .v-chu .lt-w.t .lt-c { background: var(--paper); }
+/* Từ: mỗi từ một ô (viền theo vai: liền = nòng cốt / bắt buộc, đứt = tháo ra được), nhãn dưới từng từ */
+.v-tu .lt-f { visibility: visible; }
+.v-tu .lt-w { border-color: #555; }
+.v-tu .lt-w.r-core { border-color: var(--head); } .v-tu .lt-w.r-core .lt-f { color: var(--head); }
+.v-tu .lt-w.r-req { border-color: #9a9a9a; } .v-tu .lt-w.r-req .lt-f { color: var(--text); }
+.v-tu .lt-w.r-opt { border-style: dashed; }
+/* Chữ: chỉ thêm khung quanh từng chữ */
+.v-chu .lt-c { border-color: var(--line-strong); }
+.v-chu .lt-w.t .lt-c { border-color: #999; }
 
 .lt-meta { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13.5px; }
 .lt-pat { font: 600 12.5px var(--zh); color: var(--head); border: 1px solid var(--line-strong); padding: 0 6px; }
@@ -347,7 +350,8 @@ section[data-mode="go"] .xem-only, section[data-mode="xem"] .go-only { display: 
 /* bảng nhãn */
 .lt-static p { margin: 8px 0; }
 .lt-tab td { vertical-align: top; }
-.lt-tag { display: inline-block; padding: 0 6px; border: 1px solid #555; font: 600 12px var(--sans); color: var(--muted); }
+.lt-tab td.lt-ab { width: 70px; text-align: center; }
+.lt-tag { display: inline-block; min-width: 2.4em; text-align: center; padding: 0 6px; border: 1px solid #555; font: 600 12px var(--sans); color: var(--muted); }
 .lt-tag.r-core { border-color: var(--head); color: var(--head); }
 .lt-tag.r-req { border-color: #9a9a9a; color: var(--text); }
 .lt-tag.r-opt { border-style: dashed; }

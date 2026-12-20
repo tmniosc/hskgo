@@ -10,7 +10,7 @@ Mỗi trang có hai phần: **lý thuyết** ở trên (học theo câu: khối 
 | `/hsk2/` | 14 mục ngữ pháp, 4 nhóm động từ (211 câu); 200 từ mới (đề cương 2025) + bảng ôn HSK 1, luyện gõ; mẹo nhớ 123 chữ mới | 9 bài |
 | `/hsk3/` | 11 mục ngữ pháp, 4 nhóm động từ (136 câu); 500 từ mới (đề cương 2025) + bảng ôn HSK 1–2; mẹo nhớ 284 chữ mới | 9 bài |
 | `/hsk4/` | 8 mục ngữ pháp, 2 nhóm động từ (80 câu); 1000 từ mới (đề cương 2025) + bảng ôn HSK 1–3; mẹo nhớ 441 chữ mới | 9 bài |
-| `/hsk5/` | 6 mục ngữ pháp (30 câu) | sắp có |
+| `/hsk5/` | 6 mục ngữ pháp (30 câu); 1600 từ mới (đề cương 2025) + bảng ôn HSK 1–4; mẹo nhớ 431 chữ mới | 9 bài |
 | `/hsk6/` | 5 mục ngữ pháp (25 câu) | sắp có |
 
 Phần lý thuyết là kiến thức của trang cũ `xuexi_hanyu` (zh-svo · phân tích câu, zh-chunks · học theo từ),
@@ -23,14 +23,14 @@ Nhóm ghi nhiều cấp (HSK2–4, HSK1–3) nằm ở trang của cấp thấp 
 ```
 src/
   index.html             danh sách cấp
-  hsk1/ … hsk4/          trang có cả lý thuyết và luyện tập: dữ liệu bài tập + cấu hình LEVEL
-  hsk5/, hsk6/           trang mới có lý thuyết
+  hsk1/ … hsk5/          trang có cả lý thuyết và luyện tập: dữ liệu bài tập + cấu hình LEVEL
+  hsk6/                  trang mới có lý thuyết
   assets/hsk.css         theme chung (noir, Google Sans, góc vuông)
   assets/hsk.js          phần luyện tập: 9 bài, bảng từ mới, luyện gõ, mẹo nhớ
   assets/lythuyet.js     phần lý thuyết
   assets/hanyu-syntax.js phân tích cú pháp câu (lấy nguyên từ xuexi_hanyu)
-  data/hsk1-300.js … hsk4-1000.js   danh sách từ của từng cấp
-  data/meo-hsk1.js … meo-hsk4.js     mẹo nhớ chữ Hán mới của từng cấp
+  data/hsk1-300.js … hsk5-1600-4.js  danh sách từ của từng cấp (HSK 5 chia 4 tệp)
+  data/meo-hsk1.js … meo-hsk5-2.js   mẹo nhớ chữ Hán mới của từng cấp (HSK 5 chia 2 tệp)
   data/lythuyet-hskN.js           lý thuyết từng cấp: nhóm, câu đã tách từ, từ điển
   data/hanyu-pos.js               bảng từ loại tính sẵn trên cả kho câu (để phân tích giống bản gốc)
 tools/
